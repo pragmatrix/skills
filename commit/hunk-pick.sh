@@ -9,8 +9,8 @@
 #   hunk-pick.sh path/to/a.rs:1,2,3 path/to/b.rs:2 > pick
 #   git apply --cached --check pick && git apply --cached pick
 #
-# The FILE:HUNKS form picks from several files in one call, so a caller needs no shell loop, whose word splitting
-# differs between shells (zsh keeps an unquoted "$spec" as one word).
+# The FILE:HUNKS form picks hunks from several files in one call, so the caller needs no shell loop. Word splitting
+# in such a loop differs between shells, because zsh keeps an unquoted $spec as one word.
 
 usage() {
     printf '%s\n' "usage: hunk-pick.sh [--list] [--staged] [--repo DIR] PATH [HUNK ...]" >&2
@@ -18,27 +18,51 @@ usage() {
     exit 2
 }
 
-# The FILE:HUNKS form: every argument after the options names a file and its hunks. Each file's patch is printed in
-# turn by a call of this script in the PATH HUNK ... form.
-options=
+# The FILE:HUNKS form is used when any argument has that shape. Its options may stand anywhere, so a first pass
+# collects them and checks every argument before a second pass prints each file's patch through a call of this
+# script in the PATH HUNK ... form. Checking first means a bad argument prints no partial patch. The repository
+# defaults to ".", where git -C . behaves like a plain git call.
+spec_form=false
+staged_option=
+spec_repo=.
+after_repo=false
+unexpected=
 for argument in "$@"; do
+    if [ "$after_repo" = true ]; then
+        spec_repo=$argument
+        after_repo=false
+        continue
+    fi
     case $argument in
-        --staged) options="$options --staged" ;;
-        --repo|--list|--help|-h|--) options= ; break ;;
-        *:[0-9]*)
-            for spec in "$@"; do
-                case $spec in
-                    --staged) continue ;;
-                    *:[0-9]*) ;;
-                    *) printf 'expected PATH:HUNK,HUNK, got: %s\n' "$spec" >&2; exit 2 ;;
-                esac
-                # shellcheck disable=SC2086
-                "$0" $options -- "${spec%:*}" $(printf '%s' "${spec##*:}" | tr ',' ' ') || exit
-            done
-            exit 0
-            ;;
+        --) unexpected=${unexpected:---}; break ;;
+        --staged) staged_option=--staged ;;
+        --repo) after_repo=true ;;
+        *:[0-9]*) spec_form=true ;;
+        *) unexpected=${unexpected:-$argument} ;;
     esac
 done
+if [ "$spec_form" = true ]; then
+    [ "$after_repo" = false ] || usage
+    if [ -n "$unexpected" ]; then
+        printf 'expected PATH:HUNK,HUNK, --staged, or --repo DIR, got: %s\n' "$unexpected" >&2
+        exit 2
+    fi
+    for argument in "$@"; do
+        if [ "$after_repo" = true ]; then
+            after_repo=false
+            continue
+        fi
+        case $argument in
+            --repo) after_repo=true ;;
+            *:[0-9]*)
+                # shellcheck disable=SC2046,SC2086
+                "$0" $staged_option --repo "$spec_repo" -- "${argument%:*}" \
+                    $(printf '%s' "${argument##*:}" | tr ',' ' ') || exit
+                ;;
+        esac
+    done
+    exit 0
+fi
 
 list=false
 staged=false
