@@ -24,7 +24,7 @@ Agent skills for Claude Code, GitHub Copilot, and other coding agents that read 
 | [`diagnosing-bugs`](./diagnosing-bugs/) | both | any | Diagnosis loop for hard bugs and performance regressions. |
 | [`commit`](./commit/) | both | any | Split a dirty working tree into logical, scope-prefixed commits with format/test gates. |
 | [`pr`](./pr/) | both | any | Commit outstanding work, run gates, and open/update a GitHub PR or GitLab MR. |
-| [`finalize-pr`](./finalize-pr/) | both | any | Full finalize flow: commit, rebase, review, gates, then open/update the PR. |
+| [`finalize-pr`](./finalize-pr/) | both | Claude Code | Full finalize flow: commit, rebase, review, gates, then open/update the PR. |
 | [`update-pr`](./update-pr/) | both | any | Post a PR comment summarizing what changed in the current session and what is still open. |
 | [`pr-threads`](./pr-threads/) | both | any | List a GitHub PR's review threads with their resolution state, and resolve them. |
 | [`preview`](./preview/) | both | any | Preview pending changes (unstaged, staged, unpushed) as type-change and integration diagrams before reading the diff. |
@@ -47,7 +47,7 @@ Some skills use others by name and expect them to be installed next to them:
 - `grill-with-docs` → `grilling`, `domain-modeling`
 - `retro` → `writing-for-agents`
 - `pr` → `commit`, `writing-for-humans`
-- `finalize-pr` → `commit`, `pr`, `review`, `pr-threads`, `rust-code-style`
+- `finalize-pr` → `commit`, `pr`, `review`, `handle-reviews`, `pr-threads`, `rust-code-style`
 - `update-pr` → `pr-threads`, `writing-for-humans`
 - `review` → the review skill for the language (`rust-code-review` for Rust)
 - `rust-code-review` → `code-review-core`
