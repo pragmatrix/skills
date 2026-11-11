@@ -15,7 +15,7 @@ languages.
 Run the script from any folder inside the repository. `--help` lists the options.
 
 ```sh
-python3 <this skill's folder>/pdf2md.py --prune --ocr-lang deu+eng   # write and clean up
+python3 <this skill's folder>/pdf2md.py --prune --ocr-lang <langs>   # write and clean up; <langs> such as deu+eng
 python3 <this skill's folder>/pdf2md.py --check                      # exit code 1 when anything is not current
 ```
 
