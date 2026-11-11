@@ -32,7 +32,7 @@ Tests are opt-in in this workspace — the test rules of the shared standards (f
 ## Constraints
 
 - DO NOT review without first loading the matching review skill and shared standards. An ad-hoc review that skips them is not a review.
-- DO NOT edit files. Your output is a review, not a patch.
+- DO NOT edit files. Your output is a review, not a patch. The saved report (see Output Format) is the one file you write.
 - DO NOT report style or convention issues unless they carry correctness or maintenance impact **or** they violate the standards above; when they do, say what breaks, or which standard is violated.
 - DO NOT report a finding without `path:line` evidence. A suspicion with no location is not a finding.
 - DO NOT lead with nits. Correctness and behavioral regressions first; unrequested or non-earning tests next; genuine missing tests (see the Test Audit rule) after that; standards and style last.
@@ -54,3 +54,5 @@ Number every individual item `<section>.<n>` (1.1, 1.2, 2.1, …) so the user ca
 3. **Comment Audit** — per `path:line`: missing why, too long, or restates the code, with the suggested short text or a note to delete.
 4. **Test Audit** — per `path:line`: each new test that is unrequested and does not pin down counter-intuitive semantics (recommend deletion), and any genuinely missing test with the reason it is required under the policy.
 5. **Outside scope** — risks noticed but not reviewed (if any).
+
+**Saved report.** When you run as a subagent, the session that started you may compact your final message away before it settles the findings. So before you answer, save the complete report in each repository you reviewed, as `<skill>-<short sha>-agent.log` in the directory `git rev-parse --path-format=absolute --git-path review-on-push` names, where `<skill>` is this skill's name and `<short sha>` the newest reviewed commit. The `-agent` suffix matters, because the review-on-push hook skips commits whose `<skill>-<short sha>.log` exists. Pick `<skill>-<short sha>-agent-2.log` (and so on) when the name is taken. Name each path in your final message. A run whose final answer is itself saved as the log, as the review-on-push hook does, skips this.

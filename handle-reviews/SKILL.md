@@ -26,7 +26,7 @@ Done when the user asks for the findings.
 
 ## 3. Collect
 
-Gather every unread review. A background review's findings are in its message and in its log, `review-on-push/<skill>-<short sha>.log` under the git directory of the repository it reviewed (`git rev-parse --git-path review-on-push`). Then check each finding against the current HEAD and the decisions the user made in this session:
+Gather every unread review. A background review's findings are in its message and in its log, `review-on-push/<skill>-<short sha>.log` under the git directory of the repository it reviewed (`git rev-parse --git-path review-on-push`). A review subagent saves its report there too, so read a report from its log whenever the conversation no longer holds it in full. Then check each finding against the current HEAD and the decisions the user made in this session:
 
 - A finding that a later change already fixed is dropped.
 - Findings that name the same problem become one.
