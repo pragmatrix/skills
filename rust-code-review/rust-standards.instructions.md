@@ -32,6 +32,7 @@ The criteria the Reviewer audits every Rust change against. Apply them while wri
 - **Explicit user request:** Add rationale comments for non-obvious behavior, invariants, coordinate conversions, and architectural constraints; no per-task request is needed. When changing commented code, preserve or update its relevant rationale.
 - Every comment states a why — the reason, the constraint, the non-obvious behavior. The why is the point.
 - A newly added item (module, type, trait, function, constant) gets a comment that places it in the bigger picture — the role it plays for its callers or the surrounding design — and says why it exists.
+- An `Option` whose `None` is not obvious from its name and type gets a short comment that says when it is `None`.
 - The general rule for comments in `agent-behavior.instructions.md` applies. In addition, a term that is only familiar from the current work ("drawn", "re-base", "spare placement") is spelled out in plain words, and a lone abstract word ("invariant", "safety", "cleanup") gets the words that say which one ("lock-ordering invariant", "cancel safety").
 - A code comment is one or two plain sentences that name the cause and its effect. A rationale that a test pins names that test.
 - A doc comment longer than two sentences opens with a one-sentence overview in a paragraph of its own, separated by an empty `///` line, so rustdoc's summary and a skimming reader get the item's role first.
