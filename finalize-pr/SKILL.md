@@ -65,15 +65,16 @@ Invoking this skill is the go-ahead to commit the work already in the tree (step
 4. **Start the review in the background.**
    - Dispatch a background subagent that loads and follows the **review** skill, applied to the diff `git diff <base>...HEAD`. The review skill selects the matching per-language review skill (e.g. **rust-code-review** for Rust; detect via `git diff --name-only <base>...HEAD` for `.rs` files, treating `Cargo.toml`, `Cargo.lock`, and Rust build scripts as signals) and the shared standards for the languages involved.
    - Put the diff range, the base commit, the list of changed files, and the chosen depth in its brief, so it spends its time on the diff instead of on finding it. The brief also tells it which test commands other steps of this run are executing, so it leaves them alone.
+   - Name the range by commit hashes (`<base sha>...<head sha>`), never by `HEAD`, and tell the subagent to read files at the head commit (`git show <head sha>:<path>`). The run keeps committing and editing the working tree while the review runs, so `HEAD` and the files on disk move away from the reviewed state.
    - Tell the user the review is running, then continue with step 6 at once. The review's findings are settled in step 5 whenever they arrive.
    - Do not report missing version updates as review findings. Versioning is evaluated only in step 6.
 
 5. **Settle the review when it arrives.**
    - Settle the findings as soon as the review's notification arrives, whichever later step the run is in. Until then, the run continues. Report a review that is still running as running, and never predict its findings.
-   - Process the findings with steps 3 to 5 of the **handle-reviews** skill, which feed them straight into `grill-fast`. Its map also holds one one-way door for the path:
+   - Process the findings with steps 3 to 5 of the **handle-reviews** skill, which feed them straight into `grill-fast`. Its decision tree also holds one one-way door, the path:
      - **Fix** — you address findings. The fixes land as follow-up commits on the open PR, or before posting when the PR is not open yet.
      - **Proceed** — leave the findings unfixed and record them as residual risks in the wrap-up.
-     - **Hold** — stop the run. When the PR is already open, offer to mark it as a draft (`gh pr ready --undo`) and do so only on a yes.
+     - **Hold** — stop the run. When the PR is already open, offer to mark it as a draft (`gh pr ready --undo <pr>`, or `glab mr update <mr> --draft` on GitLab) and do so only on a yes.
    - If the user chooses to fix, apply the confirmed ledger, report the edits, and ask to commit. Run the **commit** skill once the user says to commit, re-run step 7 on the result, and push the commits to the PR branch. When the fixes change what the PR body says, draft the updated body and post it with the user's approval as in step 8.
    - If findings are style-only and a refactor is wanted, hand off to **rust-code-style** (referenced by the **review** skill for Rust style work).
 
@@ -121,7 +122,7 @@ Invoking this skill is the go-ahead to commit the work already in the tree (step
 - If the diff is behavior-critical: ask whether to review thorough. Without a yes, the review stays quick.
 - If the diff contains a behavioral change without a version bump: apply the patch (or larger) bump per step 6 before the PR, and ask the user only when it is unclear whether the change is behavioral.
 - If the review is still running when the PR text is ready: draft and post the PR anyway, and settle the review when it arrives (step 5).
-- If the user picks "fix": commit the fixes with the **commit** skill, re-run the formatting check and tests, push them to the PR branch, and start a background review of the fix commits.
+- If the user picks "fix": commit the fixes with the **commit** skill, re-run the formatting check and tests, and push them to the PR branch. The fix commits get no review of their own.
 - If findings are style-only and a refactor is wanted: hand off to **rust-code-style** (via the **review** skill's style-refactor path when applicable).
 - If the full test run or formatting check fails: fix, commit via the **commit** skill, and re-run the checks before creating/updating the PR.
 - If the user picks "hold": stop the run. Nothing more is created or updated, and an open PR becomes a draft only on the user's yes.
