@@ -27,7 +27,7 @@ How text for other people reads: reviewers, maintainers, and users of a project.
 
   ```markdown
   > [!NOTE]
-  > This was created with AI assistance.
+  > This was created with [AI assistance](https://github.com/pragmatrix/skills).
   ```
 
 - Show the user the full text and post it only once they approve it, or post their revised text. A skill that drives the posting runs this as its own gate.
