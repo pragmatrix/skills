@@ -56,15 +56,11 @@ Invoking this skill is the go-ahead to commit the work already in the tree. Ever
     - On GitHub, detect with `gh pr view <branch>`, create with `gh pr create --base <base> --head <branch> --title <title> --body-file <file>`, or update with `gh pr edit <pr> --title <title> --body-file <file>`.
     - On GitLab, detect with `glab mr view <branch> --repo <group/project>`, create with `glab mr create --repo <group/project> --source-branch <branch> --target-branch <base> --title <title> --description-file <file> --yes`, or update with `glab mr update <mr> --repo <group/project> --title <title> --description-file <file> --yes`.
    - **When multiple PRs exist (submodule and parent), reference the submodule PRs from the parent's PR body.** Add a `## Submodule PRs` H2 section listing each affected submodule, its branch, and its PR link (e.g. `- mylib@branch: <url>`), placed so reviewers can see the dependent changes. The submodule's own PR body must not mention the parent project in return (see step 2).
-   - **End the PR/MR body with the AI-assistance disclosure**, as the last element of the body (the title carries nothing):
-     > [!NOTE]
-     > This was created with AI assistance.
-   - Never name a model, model type, or vendor anywhere in the PR/MR body or title.
+   - **Write the title and body with the writing-for-humans skill**: load and follow it for the reader, the voice, the sourcing of reasons, and the AI-assistance disclosure that ends the body.
    - Structure the body with H2 (`##`) headings in this order: `## Why`, `## Summary`, then optional further H2 sections when they improve reviewability (e.g. `## Details`, `## Validation`, `## Submodule PRs`).
    - **`## Why` is the pitch: at most three short sentences**, readable in ten seconds. Name the problem (the concrete need, defect, constraint, or operational problem) and what it costs, and link only where the problem is reported, such as an issue or an upstream PR. The test: a reviewer who reads only `## Why` knows what was wrong.
    - **`## Summary` opens with the link to the ADR that records the decision**, when there is one, since the ADR answers the problem rather than stating it.
    - **Detail goes into `## Details`**, after `## Summary`: the mechanism behind the problem, measurements, history, and alternatives weighed. Write it only when a reviewer needs it to judge the change and no linked ADR or issue already says it.
-   - Source every reason in `## Why` and `## Details`: it is what the user said in the session, or what the code, docs, or linked issues show. A reason you inferred yourself, such as what users expect or how other tools behave, stays out unless the user confirms it.
    Author the body in a temp file and pass it through `--body-file` for `gh` or `--description-file` for `glab` so the body is passed reliably.
    - Confirm the PR was created/updated successfully. This is the skill's end state by default — do **not** merge on your own.
 

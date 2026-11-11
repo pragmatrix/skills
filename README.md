@@ -16,6 +16,7 @@ Agent skills for Claude Code, GitHub Copilot, and other coding agents that read 
 | [`domain-modeling`](./domain-modeling/) | both | any | Actively build and sharpen a project's domain model; update glossary and ADRs inline. |
 | [`design-for-simplicity`](./design-for-simplicity/) | both | any | Apply Rich Hickey's "Simple Made Easy" to architecture, API design, and reviews. |
 | [`writing-for-agents`](./writing-for-agents/) | both | any | How to write skills, `AGENTS.md`, `CLAUDE.md`, and other documents agents consume. |
+| [`writing-for-humans`](./writing-for-humans/) | both | any | How text for people reads: PR and MR descriptions, comments, review replies, release notes. |
 | [`retro`](./retro/) | you | any | Run a retrospective on a coding session and suggest improvements to the agent's environment. |
 | [`learn`](./learn/) | you | any | Update agent memory from what was surprising in the session; merges, generalizes, and prunes entries. |
 | [`read-only`](./read-only/) | you | any | Restrict the session to inspection and analysis, no modifications. |
@@ -45,9 +46,9 @@ Some skills use others by name and expect them to be installed next to them:
 - `grill-me` → `grilling`
 - `grill-with-docs` → `grilling`, `domain-modeling`
 - `retro` → `writing-for-agents`
-- `pr` → `commit`
+- `pr` → `commit`, `writing-for-humans`
 - `finalize-pr` → `commit`, `pr`, `review`, `pr-threads`, `rust-code-style`
-- `update-pr` → `pr-threads`
+- `update-pr` → `pr-threads`, `writing-for-humans`
 - `review` → the review skill for the language (`rust-code-review` for Rust)
 - `rust-code-review` → `code-review-core`
 - `rust-code-style` → `rust-code-review` (for its standards file)

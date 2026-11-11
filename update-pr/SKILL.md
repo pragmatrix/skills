@@ -30,7 +30,7 @@ Use when the request includes anything like:
    - Confirm the branch has an open PR (`gh pr view <branch>` / `glab mr view <branch>`). These look only in `origin`'s repo, so a PR opened from a fork lives elsewhere: when `git remote -v` lists an `upstream` remote, also search it (`gh pr list --repo <upstream owner/name> --head <branch>` / `glab mr list --repo <upstream owner/name> --source-branch <branch>`). Use the repo where the PR was found for every later `gh`/`glab` call. If neither repo has a PR, stop and tell the user — don't create one (use the `pr` skill for that).
 
 2. **Recall what we did this session.**
-   - Summarize from memory what changed in this session — the areas worked on and the outcome, at the level of detail the ticket's audience cares about (see step 4). Don't query the session store; use what you remember from the conversation.
+   - Summarize from memory what changed in this session — the areas worked on and the outcome, at the level of detail the PR's readers care about (see step 4). Don't query the session store; use what you remember from the conversation.
    - Keep it short: a few bullet points.
    - Fold in any optional user notes.
    - Open review threads are still-open items; on GitHub, list them with the **pr-threads** skill.
@@ -42,9 +42,8 @@ Use when the request includes anything like:
 
 4. **Draft the comment.**
    - **Never trigger interactions with other participants.** No @mentions, and no questions addressed to reviewers or anyone else — state open items plainly. The only exception is something genuinely blocked that the user cannot resolve alone, and even then phrase it as a neutral remark, without an @mention and without asking anyone to act.
-   - **Write for the ticket's audience, not for yourself.** Post only what the other participants can observe or care about: user-visible changes, the feedback a change answers, and whether it was verified. Leave out internal mechanics — refactors, constants, parameter plumbing, build/test noise, and per-commit recaps of what each diff did. Do not list individual commits; git history on the PR already covers them.
-   - Write in the same language as the rest of the PR, even if that differs from the session's language.
-   - Never name a model, model type, or vendor anywhere in the comment.
+   - **Write the comment with the writing-for-humans skill**: load and follow it for the reader, the language, the voice, and the AI-assistance disclosure that ends the comment.
+   - Summarize the session's outcome rather than its commits. The PR's history already lists every commit.
    - Two sections, then the disclosure block:
      ```markdown
      **What's changed**
