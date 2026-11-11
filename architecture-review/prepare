@@ -9,7 +9,7 @@
 # the repository's first commit. The workspace root is the directory of the
 # first architecture.toml at <head>, else the repository's top level. Each
 # snapshot is extracted in a temporary git worktree, so the working tree stays
-# untouched. The results go to .git/review-on-push/architecture-<short head>/:
+# untouched. The results go to .git/reviews/architecture-<short head>/:
 # base.json and head.json (the snapshots) and view.md (the diff view). The
 # change summary goes to stdout.
 
@@ -22,7 +22,7 @@ top=$(git rev-parse --show-toplevel) || exit 1
 short=$(git rev-parse --short "$head") || exit 1
 toml=$(git ls-tree -r --name-only "$head" | grep -E '(^|/)architecture\.toml$' | head -n 1)
 root=$top/${toml%architecture.toml}
-out=$(git rev-parse --path-format=absolute --git-path review-on-push)/architecture-$short
+out=$(git rev-parse --path-format=absolute --git-path reviews)/architecture-$short
 mkdir -p "$out" || exit 1
 
 base_file=-

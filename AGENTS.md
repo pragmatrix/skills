@@ -6,7 +6,7 @@ scope, not for the person or project that prompted it.
 ## Write skills for everyone in their scope
 
 - **Scope** is the deliberate restriction of a skill: a domain, a jurisdiction, a language, a platform, or a tool. The
-  Rust skills, for example, are limited to Rust workspaces, and `install-review-on-push` is limited to Claude Code. A
+  Rust skills, for example, are limited to Rust workspaces, and `handle-reviews` is limited to Claude Code. A
   skill names its scope in its description or its first section.
 - Within its scope a skill works for every user. It serves any repository, any project, any organisation, and any
   account, not the one it was first used on.

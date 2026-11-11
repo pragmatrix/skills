@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: 'Review a change''s effect on a Rust workspace''s architecture: note every change to its code graph, external crates, and declared components, and judge the dependency structure. Use when reviewing commits or a push for dependency or layering changes, or when the review-on-push hook runs it.'
+description: 'Review a change''s effect on a Rust workspace''s architecture: note every change to its code graph, external crates, and declared components, and judge the dependency structure. Use when reviewing commits or a push for dependency or layering changes.'
 argument-hint: 'The commits to review, oldest first'
 user-invocable: true
 ---
