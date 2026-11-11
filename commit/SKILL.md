@@ -49,6 +49,7 @@ Create clear, reviewable history from a dirty working tree by splitting changes 
      - `git apply --cached --check "$TMPDIR/pick.patch" && git apply --cached "$TMPDIR/pick.patch"`
    - Re-run `--list` after every commit: committing moves the hunks that follow, so earlier numbers no longer describe the diff.
    - After staging a split file, read `git diff --cached` once to confirm only the intended hunks are in it — a hunk boundary can carry an unrelated line (a stray blank line, a reformat) into the commit.
+   - When one hunk holds changes of two parts, no hunk picker can split it. Copy the file to `$TMPDIR`, edit it to the first part's state with the Edit tool, stage and commit that, then copy the saved file back for the next part.
    - Write a **single-line** message summarizing the change in imperative mood — a subject only, never a body. Keep the subject under ~100 characters; do not pad it with long technical explanations.
    - Always prefix the message with the scope: `prefix: summary`, where `prefix` is in kebab-case (e.g. `mt: ...`, `parser: ...`, `cli-shell: ...`) and names the subproject or area the change is scoped to.
    - End the subject of a part that only fixes review findings with ` (review-fix)`, e.g. `parser: reject empty input (review-fix)`. The review-on-push hook skips such commits, so a review never reviews the fixes of another review. A part with any other change gets no tag, so that change still gets reviewed.
