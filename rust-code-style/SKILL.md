@@ -62,9 +62,7 @@ Apply these conventions from the target repository instructions and local code p
 - Convert at boundaries instead of carrying optional identities through lower layers.
 - Cache repeated expensive state lookups at callers when appropriate.
 - During event-flow refactors, keep side-effect dispatch ordering unchanged.
-- In tests, keep test cases before helpers.
-- Order items by the stepdown rule (reverse topological order): callers and dependent types first, the functions/types they depend on declared below them, leaf/helper items lowest.
-- Exception to the stepdown rule: constants, mode/switch enums, and defaults go above the functions and types they are defined for — readers meet the policy values before the code that selects on them.
+- Order items by the stepdown rule, as the **Structure** section of `rust-standards.instructions.md` in the `rust-code-review` skill's folder defines it.
 - Write and rewrite comments per the **Comments** section of `rust-standards.instructions.md` in the `rust-code-review` skill's folder.
 
 ## Procedure
@@ -90,7 +88,7 @@ Apply these conventions from the target repository instructions and local code p
 
 5. Validate behavior preservation.
 - Confirm no unintended API or semantic changes.
-- Audit every touched module against the Baseline conventions — especially the stepdown order (callers before their dependencies; constants, modes, and defaults above).
+- Audit every touched module against the Baseline conventions — especially the stepdown order.
 - Re-check diagnostics in edited files.
 - Run targeted build/check only when needed or requested.
 
