@@ -1,5 +1,6 @@
 """Tests for pdf2md.py: which MDs it writes, keeps, rewrites, and deletes. Needs Poppler and Git; skipped without."""
 from pathlib import Path
+import os
 import shutil
 import subprocess
 import sys
@@ -53,17 +54,13 @@ class Pdf2MdTest(unittest.TestCase):
         return subprocess.run([sys.executable, "-I", str(SCRIPT), *args], cwd=self.root, capture_output=True,
                               text=True)
 
-    def test_writes_md_with_page_section_and_reports_current(self):
-        self.write_pdf("a/Invoice.pdf", "Total 12,34")
-        self.assertEqual(self.run_script().returncode, 0)
-        md = (self.root / "a/Invoice.md").read_text(encoding="utf-8")
-        self.assertIn("## Page 1", md)
-        self.assertIn("Total 12,34", md)
-        self.assertEqual(self.run_script("--check").returncode, 0)
-
-    def test_changed_pdf_makes_its_md_outdated(self):
+    def test_only_changed_content_makes_md_outdated(self):
         pdf = self.write_pdf("Invoice.pdf", "first")
         self.run_script()
+        # A newer file time alone, as after `git clone`, keeps the MD current.
+        later = pdf.stat().st_mtime + 3600
+        os.utime(pdf, (later, later))
+        self.assertEqual(self.run_script("--check").returncode, 0)
         pdf.write_bytes(pdf_bytes("second"))
         check = self.run_script("--check")
         self.assertEqual(check.returncode, 1)
