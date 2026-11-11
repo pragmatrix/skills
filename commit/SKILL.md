@@ -45,6 +45,7 @@ Create clear, reviewable history from a dirty working tree by splitting changes 
    - If a file contains changes belonging to multiple parts, stage only its relevant hunks with **partial staging** so each commit stays coherent. Note that a file cannot be split across commits while its hunks remain unstaged elsewhere — split by hunk, keeping the whole file's hunks accounted for across the commit sequence. Use `git add -p <path>` for this, but prefer the bundled picker `hunk-pick.sh` (next to this file) when naming the hunks up front beats answering prompts, or when the sources use CRLF — it reads and writes bytes, so the patch keeps the file's line endings, which a text-mode patch does not:
    - `<skill-dir>/hunk-pick.sh --list <path>` — number the hunks
    - `<skill-dir>/hunk-pick.sh <path> 1 3 > "$TMPDIR/pick.patch"` — keep hunks 1 and 3
+   - `<skill-dir>/hunk-pick.sh a.rs:1,3 b.rs:2 > "$TMPDIR/pick.patch"` — several files in one call; use it instead of a shell loop
      - `git apply --cached --check "$TMPDIR/pick.patch" && git apply --cached "$TMPDIR/pick.patch"`
    - Re-run `--list` after every commit: committing moves the hunks that follow, so earlier numbers no longer describe the diff.
    - After staging a split file, read `git diff --cached` once to confirm only the intended hunks are in it — a hunk boundary can carry an unrelated line (a stray blank line, a reformat) into the commit.

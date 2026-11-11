@@ -6,12 +6,39 @@
 #
 #   hunk-pick.sh --list path/to/file
 #   hunk-pick.sh path/to/file 1 3 > pick
+#   hunk-pick.sh path/to/a.rs:1,2,3 path/to/b.rs:2 > pick
 #   git apply --cached --check pick && git apply --cached pick
+#
+# The FILE:HUNKS form picks from several files in one call, so a caller needs no shell loop, whose word splitting
+# differs between shells (zsh keeps an unquoted "$spec" as one word).
 
 usage() {
     printf '%s\n' "usage: hunk-pick.sh [--list] [--staged] [--repo DIR] PATH [HUNK ...]" >&2
+    printf '%s\n' "       hunk-pick.sh [--staged] [--repo DIR] PATH:HUNK,HUNK ... [PATH:HUNK,HUNK ...]" >&2
     exit 2
 }
+
+# The FILE:HUNKS form: every argument after the options names a file and its hunks. Each file's patch is printed in
+# turn by a call of this script in the PATH HUNK ... form.
+options=
+for argument in "$@"; do
+    case $argument in
+        --staged) options="$options --staged" ;;
+        --repo|--list|--help|-h|--) options= ; break ;;
+        *:[0-9]*)
+            for spec in "$@"; do
+                case $spec in
+                    --staged) continue ;;
+                    *:[0-9]*) ;;
+                    *) printf 'expected PATH:HUNK,HUNK, got: %s\n' "$spec" >&2; exit 2 ;;
+                esac
+                # shellcheck disable=SC2086
+                "$0" $options -- "${spec%:*}" $(printf '%s' "${spec##*:}" | tr ',' ' ') || exit
+            done
+            exit 0
+            ;;
+    esac
+done
 
 list=false
 staged=false
