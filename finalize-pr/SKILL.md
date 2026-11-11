@@ -1,13 +1,13 @@
 ---
 name: finalize-pr
-description: 'Finalize the current branch as a GitHub PR or GitLab MR: commit outstanding work, rebase onto the target branch, review, interact with the user, run formatting and tests, then create or update it using gh or glab. If submodules are affected, finalize them first.'
+description: 'Finalize the current branch as a GitHub PR or GitLab MR: commit outstanding work, rebase onto the target branch, review in the background, run formatting and tests, create or update it using gh or glab, then settle the review with the user and push its fixes. If submodules are affected, finalize them first.'
 argument-hint: 'Branch to finalize (default: current branch)'
 user-invocable: true
 ---
 
 # Finalize PR
 
-Use this skill to take the current branch from "changes committed" to "PR/MR opened or updated": it commits any outstanding work with the **commit** skill, rebases onto the target branch, runs a code review, gets your input on the findings, commits any review changes, runs the formatting check and full test suite, then opens or updates a GitHub PR with `gh` or a GitLab MR with `glab`. If submodules are affected, it finalizes them first (recursively) before the parent. Stopping at the PR/MR is the intended end state unless the user explicitly asks to go further. It does **not** merge on its own.
+Use this skill to take the current branch from "changes committed" to "PR/MR opened or updated": it commits any outstanding work with the **commit** skill, rebases onto the target branch, starts a code review in the background, runs the formatting check and full test suite, opens or updates a GitHub PR with `gh` or a GitLab MR with `glab`, then settles the review findings with you and pushes any review fixes to the open PR/MR. If submodules are affected, it finalizes them first (recursively) before the parent. Stopping at the PR/MR is the intended end state unless the user explicitly asks to go further. It does **not** merge on its own.
 
 Load and follow the **review** skill for the review portion (step 4) — it dispatches to the matching per-language review skill (e.g. `rust-code-review` for Rust) and the shared standards.
 
@@ -22,7 +22,7 @@ Use when the request includes anything like:
 - review then PR this work
 - prepare this branch for review/merge
 
-Pause at the review step and wait for the user's direction before creating the PR — do not open one without input.
+The review runs in the background and the run continues past it to the PR. The PR is posted once the user approves its text, and the review findings are settled with the user whenever the review arrives, before or after the PR is open.
 
 ## Prerequisites
 
@@ -62,20 +62,20 @@ Invoking this skill is the go-ahead to commit the work already in the tree (step
    - Resolve any conflicts that arise during the rebase, commit the resolutions to finalize each replayed commit (`git rebase --continue`), and finish the rebase.
    - Re-run the full test suite after the rebase so the reviewed and later PR'd state is verified (not just the pre-rebase commits).
 
-4. **Review the branch.**
-   - Load and follow the **review** skill, applying it to the diff `git diff <base>...HEAD`. It selects the matching per-language review skill (e.g. **rust-code-review** for Rust; detect via `git diff --name-only <base>...HEAD` for `.rs` files, treating `Cargo.toml`, `Cargo.lock`, and Rust build scripts as signals) and the shared standards for the languages involved.
-   - Run the review at the chosen depth; collect findings severity-ordered (Critical, High, Medium, Low).
-   - When a subagent runs the review, put the diff range, the base commit, and the list of changed files in its brief, so it spends its time on the diff instead of on finding it.
-   - Do not report missing version updates as review findings. Versioning is evaluated only in step 6, after the user has chosen how to proceed with the review.
+4. **Start the review in the background.**
+   - Dispatch a background subagent that loads and follows the **review** skill, applied to the diff `git diff <base>...HEAD`. The review skill selects the matching per-language review skill (e.g. **rust-code-review** for Rust; detect via `git diff --name-only <base>...HEAD` for `.rs` files, treating `Cargo.toml`, `Cargo.lock`, and Rust build scripts as signals) and the shared standards for the languages involved.
+   - Put the diff range, the base commit, the list of changed files, and the chosen depth in its brief, so it spends its time on the diff instead of on finding it. The brief also tells it which test commands other steps of this run are executing, so it leaves them alone.
+   - Tell the user the review is running, then continue with step 6 at once. The review's findings are settled in step 5 whenever they arrive.
+   - Do not report missing version updates as review findings. Versioning is evaluated only in step 6.
 
-5. **Interact with the user about the review.**
-   - Present the findings and give the user the decision points:
-     - **Fix issues first** — you address findings, then re-run the review before continuing.
-     - **Proceed anyway** — open the PR with known findings (e.g., minor/acceptable risk).
-     - **Hold** — stop before any PR.
-   - If the user chooses to fix, apply the edits, report them, and ask to commit. Run the **commit** skill once the user says to commit.
+5. **Settle the review when it arrives.**
+   - Settle the findings as soon as the review's notification arrives, whichever later step the run is in. Until then, the run continues. Report a review that is still running as running, and never predict its findings.
+   - Process the findings with steps 3 to 5 of the **handle-reviews** skill, which feed them straight into `grill-fast`. Its map also holds one one-way door for the path:
+     - **Fix** — you address findings. The fixes land as follow-up commits on the open PR, or before posting when the PR is not open yet.
+     - **Proceed** — leave the findings unfixed and record them as residual risks in the wrap-up.
+     - **Hold** — stop the run. When the PR is already open, offer to mark it as a draft (`gh pr ready --undo`) and do so only on a yes.
+   - If the user chooses to fix, apply the confirmed ledger, report the edits, and ask to commit. Run the **commit** skill once the user says to commit, re-run step 7 on the result, and push the commits to the PR branch. When the fixes change what the PR body says, draft the updated body and post it with the user's approval as in step 8.
    - If findings are style-only and a refactor is wanted, hand off to **rust-code-style** (referenced by the **review** skill for Rust style work).
-   - Do not create or update the PR until the user has explicitly approved proceeding.
 
 6. **Version changed public contracts.**
    - Look for `VERSIONING.md` at the repository root. If it exists, follow it as the source of truth for which projects and public interfaces are versioned, which version declarations and histories must stay synchronized, and when a release-history entry is required.
@@ -120,10 +120,11 @@ Invoking this skill is the go-ahead to commit the work already in the tree (step
 - If submodules are affected: finalize each affected submodule's PR first (recursively) before the parent, so the parent's pointer bump references an already-PR'd commit.
 - If the diff is behavior-critical: ask whether to review thorough. Without a yes, the review stays quick.
 - If the diff contains a behavioral change without a version bump: apply the patch (or larger) bump per step 6 before the PR, and ask the user only when it is unclear whether the change is behavioral.
-- If the user picks "fix issues first": commit the fixes with the **commit** skill, loop back to reviewing until findings are resolved or accepted, then continue through the full test run and PR step.
+- If the review is still running when the PR text is ready: draft and post the PR anyway, and settle the review when it arrives (step 5).
+- If the user picks "fix": commit the fixes with the **commit** skill, re-run the formatting check and tests, push them to the PR branch, and start a background review of the fix commits.
 - If findings are style-only and a refactor is wanted: hand off to **rust-code-style** (via the **review** skill's style-refactor path when applicable).
 - If the full test run or formatting check fails: fix, commit via the **commit** skill, and re-run the checks before creating/updating the PR.
-- If the user picks "hold": stop entirely; nothing is created or updated.
+- If the user picks "hold": stop the run. Nothing more is created or updated, and an open PR becomes a draft only on the user's yes.
 
 ## Completion Criteria
 
@@ -132,8 +133,8 @@ Mark the skill complete when all of the current request's steps are true:
 - If submodules were affected: each affected submodule's PR was finalized (recursively) before the parent's PR
 - The branch was rebased onto the target branch and dropped any upstream-absorbed commits
 - The branch was reviewed with the **review** skill (which applies the matching per-language review skill, e.g. rust-code-review for Rust)
-- Findings were presented to the user and the user chose a path (fix, proceed, or hold)
-- Any review fixes were committed with the commit skill
+- Findings were settled through `grill-fast`, and the user chose a path (fix, proceed, or hold) in its ledger
+- Any review fixes were committed with the commit skill and pushed to the PR branch
 - Repository-specific `VERSIONING.md` guidance was followed when present; otherwise the default Semantic Versioning rule was applied
 - Every behavioral change in the branch bumped the version by at least a patch increment, committed with the change
 - The formatting check (e.g. `cargo fmt -- --check`) passed cleanly before creating/updating the PR
@@ -146,11 +147,11 @@ Mark the skill complete when all of the current request's steps are true:
 
 ## Output Template
 
-1. Review Result
-   - Findings ordered by severity ([Critical]/[High]/[Medium]/[Low]) or "no findings"
-   - Which path the user chose: fix / proceed / hold
-2. PR
+1. PR
    - Created or updated: host, title, number/URL, base → head
    - If submodules were affected: each submodule PR finalized first (title, number/URL)
+2. Review Result
+   - Findings ordered by severity ([Critical]/[High]/[Medium]/[Low]) or "no findings", or "still running"
+   - Which path the user chose: fix / proceed / hold, and the fix commits pushed to the PR
 3. Notes
    - Residual risks, deferred findings, next steps (e.g. awaiting user to merge/auto-merge, or to clean up the branch)
