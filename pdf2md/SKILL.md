@@ -29,7 +29,8 @@ note, ask the user for the languages of the documents.
   the next run overwrites it. An MD without the marker, written by hand, is never touched.
 - The MD has one `## Page N` section per page of the PDF file. Its text sits in a fenced block that opens with three
   or more backticks and `text`, and closes with the same backticks. A page without text has `_(no text found)_`
-  instead. A page without a text layer carries a note under its heading: read by OCR, or not read at all. A page
+  instead. A page without a usable text layer carries a note under its heading: read by OCR, OCR failed, or not
+  read at all. A page
   number cited from the MD is the page of the file, which can differ from a page number printed on the document.
 - After renaming, moving, or deleting a PDF, run the script with `--prune`, so no orphaned MD stays behind.
 - A PDF that should get no MD, such as a handwritten scan or a plan, gets a pattern in `.pdf2md-ignore` in the
