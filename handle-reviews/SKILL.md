@@ -35,14 +35,19 @@ Gather every unread review. A background review's findings are in its message an
 
 Done when every finding of every unread review is dropped, merged, or sorted as a fix or a decision.
 
-## 4. Show
+## 4. Grill
 
-Show all findings in one list, most severe first. Each finding names its place in the code, the problem, and the fix or the choice, in a line or two. Leave out which review, run, or commit it came from. End with one question: may the fixes be applied together?
+Feed the findings straight into the procedure of the `grill-fast` skill (`../grill-fast/SKILL.md`), with no list or question before it:
 
-Done when the user has the list and the question.
+- Each fix is a two-way door. Record it in the ledger as auto, or as a fact when the finding's evidence settles it, so its 📒 entry names the place in the code, the problem, and the fix in a line or two.
+- Each decision is a door of its own, tagged one-way or two-way by `grill-fast`'s rule.
+- A finding marked with a user decision in step 3 enters the ledger as settled by that decision.
+- Entries go most severe first, and leave out which review, run, or commit they came from.
 
-## 5. Decide
+Done when the user has confirmed the full ledger.
 
-Apply the fixes the user approved. Run the decisions through the procedure of the `grill-fast` skill, and apply each settled decision after the user confirms its ledger.
+## 5. Apply
+
+Apply every entry of the confirmed ledger.
 
 Done when every finding is fixed, decided, or explicitly left by the user.
