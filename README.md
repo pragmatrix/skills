@@ -38,6 +38,7 @@ Agent skills for Claude Code, GitHub Copilot, and other coding agents that read 
 | [`architecture-review`](./architecture-review/) | both | any | Review a change's effect on the architecture: note every graph change and judge the dependency structure. Runs on push via `install-review-on-push`. |
 | [`project-setup`](./project-setup/) | both | any | Scaffold a Rust workspace with tooling conventions and the three-layer AI instruction architecture. |
 | [`youtube-summary`](./youtube-summary/) | both | any | Download a YouTube transcript and summarize it: notable points, action plan, critique of weak claims. |
+| [`pdf2md`](./pdf2md/) | both | any | Keep a Markdown text file next to every PDF in a Git repository, page by page, with OCR for scans and a hash that marks it outdated. |
 
 ### Dependencies
 
@@ -60,7 +61,8 @@ Some skills use others by name and expect them to be installed next to them:
 Some skills also need command-line tools:
 
 - `gh` (GitHub) or `glab` (GitLab): `pr`, `finalize-pr`, `update-pr`, `pr-threads`
-- `python3`: `grill-tree`, `youtube-summary`, and (3.11 or newer) `architecture`, `architecture-review`
+- `python3`: `grill-tree`, `youtube-summary`, and (3.11 or newer) `architecture`, `architecture-review`, `pdf2md`
+- Poppler (`pdftotext`, `pdfinfo`, `pdftoppm`), optionally Tesseract for scans: `pdf2md`
 - `claude` and `jq`: the hook that `install-review-on-push` installs
 - `cargo-modules`: `architecture`, `architecture-review`
 
