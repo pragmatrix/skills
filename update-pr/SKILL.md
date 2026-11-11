@@ -63,7 +63,7 @@ Use when the request includes anything like:
    - Show the user the full comment text and ask for approval before posting. Do not post until they approve; if they request changes, revise and re-show until approved. If the user declines to post, stop.
 
 6. **Post the comment.**
-   - Post the content as a new comment on the PR. Use `gh pr comment <pr> --body-file <file>` (or `glab mr note <mr> --message <file>`), adding `--repo <owner/name>` when the PR lives in the upstream repo, and building the body in a temp file.
+   - Post the content as a new comment on the PR. Use `gh pr comment <pr> --body-file <file>` (or `glab mr note <mr> --message "$(cat <file>)"`, since `--message` takes the text, not a file), adding `--repo <owner/name>` when the PR lives in the upstream repo, and building the body in a temp file.
    - Confirm the comment was posted and report the URL the command prints.
 
 7. **Wrap up.**
