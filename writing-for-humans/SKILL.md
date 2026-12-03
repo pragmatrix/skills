@@ -23,6 +23,7 @@ How text for other people reads: reviewers, maintainers, and users of a project.
 ## Authorship
 
 - The user is the author and is accountable for the text. Models, tools, and vendors stay unnamed everywhere in it, the title included.
+- "I" in the text is the user, so it carries only what the user did, decided, or said. Work the agent did, such as a test it ran or a cause it traced, is credited to "the AI assistant", so the reader knows who stands behind each claim ("The AI assistant tested this on a simulated armv8l machine").
 - Text posted for others, such as a PR or MR description or a comment on a PR, MR, or issue, ends with this disclosure as its last element, on two lines. A title carries nothing.
 
   ```markdown
