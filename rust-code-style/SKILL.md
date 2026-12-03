@@ -62,8 +62,8 @@ Apply these conventions from the target repository instructions and local code p
 - Convert at boundaries instead of carrying optional identities through lower layers.
 - Cache repeated expensive state lookups at callers when appropriate.
 - During event-flow refactors, keep side-effect dispatch ordering unchanged.
-- Order items by the stepdown rule, as the **Structure** section of `rust-standards.instructions.md` in the `rust-code-review` skill's folder defines it.
-- Write and rewrite comments per the **Comments** section of `rust-standards.instructions.md` in the `rust-code-review` skill's folder.
+- Order items by the stepdown rule, as the **Structure** section of [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md) defines it.
+- Write and rewrite comments per the **Comments** section of [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md).
 
 ## Procedure
 

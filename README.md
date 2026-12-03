@@ -30,7 +30,8 @@ Agent skills for Claude Code, GitHub Copilot, and other coding agents that read 
 | [`preview`](./preview/) | both | any | Preview pending changes (unstaged, staged, unpushed) as type-change and integration diagrams before reading the diff. |
 | [`review`](./review/) | both | any | Any-language code review: loads the matching review skill and shared standards, audits comments and tests, severity-ordered findings. |
 | [`code-review-core`](./code-review-core/) | agent | any | Language-agnostic review procedure, audits, and output template that language review skills load. |
-| [`rust-code-review`](./rust-code-review/) | both | any | Severity-ordered Rust code review with file/line evidence. Ships the Rust standards file the other Rust skills use. |
+| [`rust-standards`](./rust-standards/) | agent | any | Shared Rust house standards (simplicity, performance, tests, comments, structure, correctness) used by all Rust skills. |
+| [`rust-code-review`](./rust-code-review/) | both | any | Severity-ordered Rust code review with file/line evidence. |
 | [`rust-code-style`](./rust-code-style/) | both | any | Behavior-preserving Rust style refactors aligned to repository conventions. |
 | [`handle-reviews`](./handle-reviews/) | both | Claude Code | Handle review results that reach the session: background review findings, review subagent reports, PR review comments. |
 | [`architecture`](./architecture/) | both | any | Keep a Rust workspace's `ARCHITECTURE.md` current: a derived code graph of crates, modules, and external crates, checked against the components declared in `architecture.toml`. |
@@ -49,9 +50,9 @@ Some skills use others by name and expect them to be installed next to them:
 - `pr` → `commit`, `writing-for-humans`
 - `finalize-pr` → `commit`, `pr`, `review`, `handle-reviews`, `pr-threads`, `rust-code-style`
 - `update-pr` → `pr-threads`, `writing-for-humans`
-- `review` → the review skill for the language (`rust-code-review` for Rust)
-- `rust-code-review` → `code-review-core`
-- `rust-code-style` → `rust-code-review` (for its standards file)
+- `review` → the review skill for the language (`rust-code-review` + `rust-standards` for Rust)
+- `rust-code-review` → `code-review-core`, `rust-standards`
+- `rust-code-style` → `rust-standards`
 - `handle-reviews` → `grill-fast`
 - `architecture-review` → `architecture`
 - `project-setup` → `review`
@@ -88,7 +89,7 @@ done
 
 To update, run `git pull` in the clone.
 
-The Rust skills audit against [`rust-code-review/rust-standards.instructions.md`](./rust-code-review/rust-standards.instructions.md). GitHub Copilot users can also link it into `~/.copilot/instructions/` so the same standards apply while writing Rust, not only during review.
+The Rust skills audit against [`rust-standards/rust-standards.instructions.md`](./rust-standards/rust-standards.instructions.md). GitHub Copilot users can also link it into `~/.copilot/instructions/` so the same standards apply while writing Rust, not only during review.
 
 ## Credits
 
