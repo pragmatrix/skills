@@ -56,6 +56,9 @@ Use these lenses as quick prompts during reviews:
 - ORM complects domain data, object identity, persistence, and relational representation.
 - Direct calls can complect timing and location.
 - Scattered conditionals complect policy with execution structure.
+- Order-dependent mutation (collect, sort, then remove) complects the domain rule with traversal sequence.
+- Repeated partial filtering of a wire enum complects protocol parsing with execution phases and hides unhandled variants.
+- Mode-flag parameters (`bool` or `Option` switching semantics) complect distinct operations into one call site.
 
 ## Simpler Replacements
 

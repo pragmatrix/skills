@@ -19,7 +19,7 @@ Reason before proposing changes, flag uncertainty, push back on false equivalenc
    - Simple: one role, one concern, independent decisions, values over changing places.
    - Easy: at hand, familiar, or near current capability.
 4. Evaluate the construct by the long-lived artifact it yields, not by the authoring experience.
-5. Audit the design with the questions in `references/simple-made-easy-principles.md` when the task involves architecture, refactoring, or a substantial design choice.
+5. Audit the design with the questions in `references/simple-made-easy-principles.md` when the task involves architecture, refactoring, or a substantial design choice. For hot-path, stateful, or systems code, also apply `references/systems-design-lenses.md` so unbraiding preserves performance and locality.
 6. Propose the smallest changes that disentangle decisions while preserving behavior.
 7. Explain tradeoffs honestly. If a simpler design is less familiar, say so. If the problem has inherent or environmental complexity, do not pretend it can be removed.
 8. Verify the proposal by checking whether future change/debugging can be localized without reconstructing unrelated state or policy.
@@ -29,6 +29,7 @@ Reason before proposing changes, flag uncertainty, push back on false equivalenc
 Prefer:
 
 - Values over mutable objects when representing information.
+- Borrowed slices, iterators, typed enums, callbacks, and order-independent predicates over per-tick heap copies or temporary side-maps on hot paths — simplicity and performance align when data layout fits access patterns.
 - Functions over methods when behavior does not require identity or mutable state.
 - Small abstractions that specify what, not how.
 - Data maps, sets, sequences, and declarative formats over custom class wrappers for plain information.
