@@ -50,6 +50,7 @@ Invoking this skill is the go-ahead to commit the work already in the tree. Ever
 3. **Commit outstanding work.**
    - Load and follow the **commit** skill to split any uncommitted changes in the working tree into logical, scope-prefixed commits. The **commit** skill runs the formatting and test gates before committing, so the committed state is formatted and passes tests.
    - Do not proceed until the working tree is clean (all changes committed).
+   - Push the branch, because the commit skill does not push and the PR/MR shows only pushed commits. First run the checks CI runs, which are the repository's `just qa` recipe when it has one, otherwise the lint and format commands from its CI workflow. Commit any fix with the **commit** skill. Then push with `git push`, or with `git push -u origin <branch>` when the branch has no upstream yet.
 
 4. **Create or update the PR/MR.**
    - Draft the proposed title and complete body, including any required submodule references. Present both to the user and ask for explicit permission to post or update the remote PR/MR. Do not create or update the PR/MR until the user approves the exact text, or provides revised text.

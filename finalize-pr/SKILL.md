@@ -91,6 +91,7 @@ Invoking this skill is the go-ahead to commit the work already in the tree (step
    - Only proceed to the PR step if formatting and the current project's tests are green; otherwise fix, re-run the **commit** skill, and re-run the checks. Record foreign-project test failures as residual risks instead of changing unrelated projects.
 
 8. **Create or update the PR/MR.**
+   - Push the branch first, because the commit skill does not push and the PR/MR shows only pushed commits. When the branch has an upstream, push with `git push --force-with-lease`, because the rebase in step 3 may have rewritten commits that were already pushed. Otherwise push with `git push -u origin <branch>`.
    - **Draft, approve, post** exactly as the **pr** skill's step 4: its title and body rules (including no mention of the parent in a submodule PR) and the user's approval of the exact text before `gh pr create`/`edit` or `glab mr create`/`update`. Done when the posted text is the approved text.
    - Confirm the PR was created/updated successfully; do **not** merge on your own.
    - On an existing GitHub PR, report its open review threads, listed with the **pr-threads** skill.
