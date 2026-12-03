@@ -38,32 +38,21 @@ If scope is missing, ask for it.
 
 ## Repository Style Baseline
 
-Apply these conventions from the target repository instructions and local code patterns:
+Load [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md) as the single source of truth for simplicity, performance, comments, structure (including stepdown order, visibility, and import nesting), and correctness. Apply these refactoring-specific rules alongside it:
+
 - Prefer small, self-contained changes.
-- Give each function one cohesive responsibility; separate distinct responsibilities when they have different policies or invariants.
+- Decompose mixed-abstraction orchestrators into flat, cohesive phase calls while keeping state transitions local and visible.
+- Replace `Option`/`bool` mode parameters with split intention-revealing functions; use enums over booleans for domain choices and reserve booleans for independent on/off flags.
+- Never introduce heap allocations, temporary maps/sets, or extra collection passes when refactoring for readability.
 - Avoid shallow functions that only rename or forward a call; keep one when it gives a meaningful domain name, centralizes policy or invariants, or defines a useful API boundary.
 - Prefer deriving traits over manual implementations when equivalent.
-- Use common-root imports with at most one level of brace nesting (module or item).
-- Flatten any deeper nested `use` brace trees; do not preserve deeper nesting even when nearby code uses it.
 - Prefer qualified enum variants when that improves clarity.
-- Write plain `pub` and let the module declaration bound visibility; rewrite `pub(crate)`/`pub(super)` to `pub` unless the item sits in a `pub mod` and must stay out of the external API.
-- Prefer adding fields to existing structs over parallel data structures.
 - Extract a named argument type when the same coherent combination of inputs recurs across functions; do not bundle unrelated or one-off arguments just to shorten a signature.
-- Prefer constructor functions and derive helpers for newtypes.
-- Include `Copy` and `Clone` for newtypes when wrapped type supports them.
-- Prefer named structs over tuple returns when ordering/intent is ambiguous.
+- Prefer constructor functions and derive helpers for newtypes, including `Copy` and `Clone` when the wrapped type supports them.
+- Prefer named structs over tuple returns when ordering or intent is ambiguous.
 - Prefer behavior-named methods over exposing raw mode enums.
-- Prefer enums over booleans when a value represents a domain choice or mode; introduce a shared enum when the same choice recurs in several places. Reserve booleans for genuinely independent on/off flags.
 - For option/flags structs, prefer `Default` as the baseline state and explicit opt-in fields for enabled behavior.
-- Keep one source of truth for mutable state; avoid mirrored caches unless justified.
-- Keep invariant checks and mode gating at one layer.
-- Prefer explicit panic/error for invariant violations over silent fallback/continue.
-- Avoid defensive fallback branches where invariants guarantee the path.
-- Convert at boundaries instead of carrying optional identities through lower layers.
-- Cache repeated expensive state lookups at callers when appropriate.
 - During event-flow refactors, keep side-effect dispatch ordering unchanged.
-- Order items by the stepdown rule, as the **Structure** section of [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md) defines it.
-- Write and rewrite comments per the **Comments** section of [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md).
 
 ## Procedure
 

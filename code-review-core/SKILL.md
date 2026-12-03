@@ -58,6 +58,7 @@ If scope is missing, ask for it.
 - Flag silent fallback/continue logic where explicit failure is expected.
 - Verify mutable state has one source of truth; avoid mirrored caches unless justified.
 - Flag repeated derivation: a lookup or scan repeated per loop element (often accidentally quadratic), or a second copy of a calculation another function owns.
+- Flag hot-path waste: per-tick/loop heap allocations (`Vec`/maps/sets), speculative work before cheap guards, recomputing unchanged derived state, sorting where an order-independent predicate suffices, and double-diffing across adjacent layers.
 - Confirm side-effect ordering in eventful flows is preserved.
 - For refactors, ensure behavior remains backward compatible unless explicitly changed.
 
@@ -66,6 +67,7 @@ If scope is missing, ask for it.
 - Flag convention/style deviations only when they materially affect correctness, readability-under-change, or maintenance risk.
 - If style refactoring is requested or required to address findings, invoke the language's style skill and keep this skill focused on review output.
 - Flag designs that braid independent concerns together — state with value/time, types with implementation, policy with execution structure, timing/location with the caller — when disentangling them would localize a change, a bug, or a policy edit. Judge the artifact's changeability, not the authoring convenience, and say when the complexity is inherent instead of incidental.
+- Flag information leakage and shallow/fractured boundaries: temporal decomposition, multi-pass non-exhaustive filtering of inputs (parse once at the boundary), mode-flag `bool`/`Option` parameters (push ifs up), dead stored fields or wide context parameters, hidden pass-ordering dependencies, and `&mut` out-parameter plumbing.
 - Load the comment rules of the shared standards and audit the comments on the changed lines, their surroundings, and every newly added item against each of them. Report each violation with `path:line` and the suggested replacement, new, or deletion text; name comments exempt from brevity instead of reporting them.
 - Check new identifiers and comments against the `_Avoid_` terms in the repo's `GLOSSARY.md`; report each use with the canonical term that replaces it.
 

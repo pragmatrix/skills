@@ -13,7 +13,7 @@ Use rust-code-style when the request is to actively refactor code style.
 
 ## Bindings
 
-- **Shared standards**: [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md). Its **Comments** section is the comment rules of step 4, and its **Derive each result once** rule backs the repeated-derivation check of step 3.
+- **Shared standards**: [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md). Its **Performance** and **Derive each result once** rules back step 3, and its **Simplicity**, **Comments**, and **Structure** sections back step 4.
 - **Style skill**: rust-code-style.
 - **Scope**: the changed Rust files.
 
@@ -23,4 +23,6 @@ Add these to step 4 of the core procedure:
 - Prefer reference coercion (`&value`) over redundant `.as_str()` when it provides the same `&str` input.
 - Prefer `then()` / `then_some()` for concise conditional `Option` construction when it keeps intent clear.
 - Extract long closures (roughly more than five statements) that contain real logic into a named function placed next to its wrapper, leaving the closure body as a single call. Report each as a Low-severity finding.
+- Flag repeated `matches!`/`let ... else` filters over the same enum sequence instead of one exhaustive `match`, and flag `unreachable!` left behind by `extract_if`/filter splits that a single `match` removes.
+- Flag temporary `Vec`/`HashMap`/`HashSet` allocations on per-frame or inner-loop paths where inline fields, callbacks/iterators, or guard checks avoid them.
 - In test modules, prefer test cases before helpers when modified.
