@@ -20,13 +20,29 @@ Source every reason: it is what the user said, or what the code, docs, or a look
 
 Only include these when they add genuine value. Most ADRs won't need them.
 
-- **Status** frontmatter (`proposed | accepted | deprecated | superseded by ADR-NNNN`): useful when decisions are revisited
+- **Status** frontmatter (`proposed | accepted | accepted, implemented | deprecated | superseded by ADR-NNNN`): useful when decisions are revisited
 - **Considered Options**: only when the rejected alternatives are worth remembering
 - **Consequences**: only when non-obvious downstream effects need to be called out
 
 ## Numbering
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+Scan `docs/adr/` and `docs/adr/archive/` for the highest existing number and increment by one.
+
+## Archiving
+
+A completed ADR moves to `docs/adr/archive/`, so the active folder holds only the decisions still being built. An implemented ADR in the archive still applies. Wherever a project tells agents to read its ADRs before changing behavior, it says that the archive counts too.
+
+An ADR is completed when it is superseded or fully implemented. Verify implementation against the code, claim by claim, because status lines lag behind the code. Sort the ambiguous cases like this:
+
+- An ADR whose mechanism the code has replaced is superseded by the ADR that replaced it, even when its status line does not say so.
+- An ADR that is implemented except for one point where the code deliberately differs is completed. Record the difference in a note under its status line.
+- An ADR with an open part, whether deferred, proposed, or not yet built, stays active.
+
+Present the list of ADRs to archive, and the ambiguous cases, to the user before moving anything.
+
+Move each file with `git mv` and keep its number and slug, so citations by number in code and docs stay valid. Set the status line to `accepted, implemented` or `superseded by ADR-NNNN`, and add one to an archived ADR that has none.
+
+Moving a file breaks the relative links into it and the relative links out of it. Rewrite them in one pass that resolves each link against its file's location before the move. A rewrite that maps old paths to new paths is not idempotent, so a second run corrupts the links it already fixed. Finish with a separate read-only check that resolves every relative link from its file's current location, and expect zero broken links.
 
 ## When to offer an ADR
 
