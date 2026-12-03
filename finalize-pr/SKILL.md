@@ -85,8 +85,8 @@ Invoking this skill is the go-ahead to commit the work already in the tree (step
    - Include the version update in the relevant logical commit and describe the public-contract change in the PR.
 
 7. **Run formatting and lint checks, then the current project's full test suite.**
-   - Run the repo's formatting check **before** the test run and before touching the PR, so CI's formatting job (e.g. `cargo fmt -- --check`) does not fail after the PR is opened/updated.
-   - If `cargo fmt -- --check` (or the `justfile`'s fmt recipe) reports a diff, run `cargo fmt` (or the equivalent formatter) to apply it, then confirm the check is clean. Treat a clean `cargo fmt -- --check` as a required gate — format changes must be committed with the **commit** skill before proceeding.
+   - Run the repo's formatting check **before** the test run and before touching the PR, so CI's formatting job does not fail after the PR is opened/updated. Use the check CI runs, such as the `justfile`'s fmt recipe, and fall back to `cargo fmt -- --check` only when there is none. A project can pin a formatter, such as `cargo +nightly fmt`, whose result plain `cargo fmt` does not reproduce.
+   - If the check reports a diff, run the matching formatter to apply it, then confirm the check is clean. Treat a clean check as a required gate — format changes must be committed with the **commit** skill before proceeding.
    - Then run the full test suite for the project currently being finalized, plus the repo's other lint steps via its `justfile` if defined. Scope nested commands to the changed project and directly affected crates where needed (e.g. `cargo test -p <crate>`). Do not run test suites for foreign projects: independent nested repositories, submodules being finalized separately, dependency projects, or unrelated path-dependency workspaces merely because they are available from the repository. The PR must reflect a state that builds and passes the current project's tests.
    - Only proceed to the PR step if formatting and the current project's tests are green; otherwise fix, re-run the **commit** skill, and re-run the checks. Record foreign-project test failures as residual risks instead of changing unrelated projects.
 
@@ -138,7 +138,7 @@ Mark the skill complete when all of the current request's steps are true:
 - Any review fixes were committed with the commit skill and pushed to the PR branch
 - Repository-specific `VERSIONING.md` guidance was followed when present; otherwise the default Semantic Versioning rule was applied
 - Every behavioral change in the branch bumped the version by at least a patch increment, committed with the change
-- The formatting check (e.g. `cargo fmt -- --check`) passed cleanly before creating/updating the PR
+- The formatting check CI runs (e.g. the `justfile`'s fmt recipe or `cargo fmt -- --check`) passed cleanly before creating/updating the PR
 - The current project's full test suite passed before creating/updating the PR; foreign-project suites were excluded
 - The PR/MR body opens with a `## Why` pitch per the **pr** skill's step 4 and links relevant context when available
 - A PR exists for the branch (created or updated) reflecting the final state

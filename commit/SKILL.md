@@ -23,7 +23,7 @@ Create clear, reviewable history from a dirty working tree by splitting changes 
 
    A parent whose submodule has changes or a moved pointer counts as dirty too, so the candidates are the dirty repositories with no dirty repository beneath them. One candidate: select it. Several candidates (siblings in different subtrees): ask the user which one to commit. No dirty repository: report that and stop. Every later step runs inside the selected repository only; every other repository stays untouched, including the parent's pointer to the selected submodule.
 
-2. **Format the tree.** Run `cargo fmt` (or the project's equivalent formatter) in the selected repository before staging anything, so the committed diff is clean and consistent. Do not stage or commit until formatting is applied.
+2. **Format the tree.** Run the formatter CI checks against, such as the `justfile`'s fmt recipe, in the selected repository before staging anything, so the committed diff is clean and consistent. Fall back to `cargo fmt` (or the project's equivalent formatter) only when there is none. A project can pin a formatter, such as `cargo +nightly fmt`, whose result plain `cargo fmt` does not reproduce. Do not stage or commit until formatting is applied.
 
 3. **Run the narrowest relevant check.** Documentation-only commits need no tests. For code, run the nearest targeted test filter when one exists; otherwise run the changed package's compile check. Do not run full package, dependent-package, workspace, foreign-project, or benchmark suites by default. Do not run benchmarks or `cargo bench` unless explicitly requested; `cargo check --benches` is allowed only to compile changed benchmark code. A commit that only moves submodule pointers needs no check.
 

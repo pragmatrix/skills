@@ -50,6 +50,7 @@ If the crate type or location is missing, ask for it.
 2. Add tooling conventions.
 - Create a `justfile` with the non-obvious commands (build, run examples, feature-flag runs, env vars).
 - Add `rustfmt.toml` and `clippy.toml` to pin formatting and lint policy; commit them so CI enforces style and reviewers focus on correctness.
+- Put `imports_granularity = "Module"` in `rustfmt.toml`, so imports nest one level at most. Stable rustfmt ignores the option, so the `justfile` and CI format with `cargo +nightly fmt` and check with `cargo +nightly fmt --check`. A fresh machine or CI image lacks that toolchain, so the setup and the CI job install it with `rustup toolchain install nightly --profile minimal --component rustfmt`.
 - Document feature flags explicitly (e.g. a `metrics` feature gating a dependency, with the run command).
 
 3. Add the three-layer instruction architecture.
