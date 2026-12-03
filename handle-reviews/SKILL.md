@@ -37,14 +37,17 @@ Done when every finding of every unread review is dropped, merged, or sorted as 
 
 ## 4. Grill
 
-Feed the findings straight into the procedure of the `grill-fast` skill (`../grill-fast/SKILL.md`), with no list or question before it:
+First show the findings as the reviews state them, most severe first. Each one carries its number, severity, `path:line`, the problem, its effect, and what the review left unverified. Findings that step 3 merged appear once, and each dropped finding gets one line with the reason. Comment and test audit items are findings too.
 
-- Each fix is a two-way door. Record it in the ledger as auto, or as a fact when the finding's evidence settles it, so its 📒 entry names the place in the code, the problem, and the fix in a line or two.
+Then run the procedure of the `grill-fast` skill (`../grill-fast/SKILL.md`) on them:
+
+- Each fix is a two-way door. Record it in the ledger as auto, or as a fact when the finding's evidence settles it. Its 📒 entry cites the finding's number and names the fix in a line, because the finding itself is already on screen.
 - Each decision is a door of its own, tagged one-way or two-way by `grill-fast`'s rule.
 - A finding marked with a user decision in step 3 enters the ledger as settled by that decision.
-- Entries go most severe first, and leave out which review, run, or commit they came from.
+- Entries go most severe first, and leave out which review, run, or commit they came from, except where a number needs it to stay unique.
+- Each finding keeps an entry of its own, under its number from the review. When findings of two reviews share a number, each such number gets its review's short sha in front, such as `a1b2c3d 2.1`. A PR comment has no number and is cited by its `path:line` alone. Findings share an entry only when step 3 merged them as the same problem.
 
-Done when the user has confirmed the full ledger.
+Done when the user has seen every finding as stated and has confirmed the full ledger.
 
 ## 5. Apply
 
