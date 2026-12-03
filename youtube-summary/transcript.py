@@ -12,13 +12,16 @@ The method is ported from the YTranscript Obsidian plugin
 It asks YouTube's InnerTube player API for the caption tracks while posing as the iOS
 app, because the caption URLs returned to that client work without proof-of-origin tokens.
 """
+import base64
 import html
+import http.client
 import json
 import os
 import re
 import sys
 import tempfile
 import textwrap
+import urllib.parse
 import urllib.request
 
 # YTranscript appends YouTube's public InnerTube API key to this URL. The endpoint answers without it.
@@ -75,11 +78,47 @@ def caption_text(xml):
     return " ".join(t for t in texts if t)
 
 
+def connection(host, port):
+    """Open an HTTPS connection to host, tunnelled through the HTTPS proxy when the environment names one.
+
+    The proxy comes from the same settings urllib reads, such as the HTTPS_PROXY variable and NO_PROXY.
+    The connection opens a CONNECT tunnel through the proxy, so TLS still runs end to end with host.
+    """
+    proxy = urllib.request.getproxies().get("https")
+    if not proxy or urllib.request.proxy_bypass(host):
+        return http.client.HTTPSConnection(host, port, timeout=30)
+    parts = urllib.parse.urlsplit(proxy)
+    tunnel_headers = {}
+    if parts.username:
+        credentials = f"{urllib.parse.unquote(parts.username)}:{urllib.parse.unquote(parts.password or '')}"
+        tunnel_headers["Proxy-Authorization"] = "Basic " + base64.b64encode(credentials.encode()).decode()
+    conn = http.client.HTTPSConnection(parts.hostname, parts.port, timeout=30)
+    conn.set_tunnel(host, port, headers=tunnel_headers)
+    return conn
+
+
 def request(url, body=None, headers=None):
+    """Send a GET request, or a POST request with body as JSON, and return the response body as text.
+
+    The request uses http.client rather than urllib, because urllib always sends "Connection: close".
+    With that header, YouTube closes the connection right after the response.
+    Some proxies, such as the network proxy of the Claude Code sandbox, then drop the last part of the
+    response, and the read fails with IncompleteRead. Without that header the connection stays open until
+    the response is read in full, and the response arrives complete.
+    """
+    parts = urllib.parse.urlsplit(url)
+    path = parts.path + (f"?{parts.query}" if parts.query else "")
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(url, data=data, headers=headers or {})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        return response.read().decode("utf-8")
+    conn = connection(parts.hostname, parts.port or 443)
+    try:
+        conn.request("POST" if data is not None else "GET", path, body=data, headers=headers or {})
+        response = conn.getresponse()
+        text = response.read().decode("utf-8")
+    finally:
+        conn.close()
+    if response.status >= 400:
+        raise TranscriptError(f"HTTP {response.status} {response.reason} from {parts.hostname}")
+    return text
 
 
 def player_data(vid):
@@ -118,7 +157,7 @@ def main(argv):
         text = caption_text(request(track["baseUrl"], headers={"Accept-Language": "en-US,en;q=0.9"}))
         if not text:
             raise TranscriptError(f"the {track['languageCode']} caption track is empty")
-    except (TranscriptError, OSError, ValueError) as err:
+    except (TranscriptError, OSError, ValueError, http.client.HTTPException) as err:
         print(f"transcript.py: {err}", file=sys.stderr)
         return 1
     path = os.path.join(tempfile.gettempdir(), f"youtube-{vid}.txt")
