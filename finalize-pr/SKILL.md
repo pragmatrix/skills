@@ -33,7 +33,7 @@ The review runs in the background and the run continues past it to the PR. The P
 ## Inputs
 
 - Branch (default: current branch via `git branch --show-current`).
-- Base branch (default: derive from `git`/`gh`; common defaults are `master` or `main` — fall back to the branch that HEAD diverged from, or ask if ambiguous).
+- Base branch (default: derived as in the **pr** skill's Inputs, which stack this PR on a parent branch that has an open PR).
 - Review depth: quick or thorough. Default quick. When the diff is behavior-critical (state transitions, event ordering, protocol boundaries), ask the user whether to review it thorough instead, and run thorough only on their yes.
 
 ## Procedure

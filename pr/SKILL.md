@@ -27,7 +27,10 @@ Do not use when the user wants a rebase or a code review as part of the workflow
 
 ## Inputs
 
-- Base branch (default: derive from `git`/`gh`; common defaults are `master` or `main` — fall back to the branch that HEAD diverged from, or ask if ambiguous).
+- Base branch. By default it is the parent branch when the parent has an open PR, which stacks this PR on the parent's.
+  - The parent is the local branch other than the current one that HEAD contains (`git branch --merged HEAD`) with the fewest commits between it and HEAD (`git rev-list --count <branch>..HEAD`).
+  - Its open PR shows in `gh pr list --head <branch> --state open`, or in `glab mr list --repo <group/project> --source-branch <branch>` on GitLab.
+  - Without such a parent, derive the base from `git`/`gh`, where common defaults are `master` or `main`, then fall back to the branch that HEAD diverged from, or ask if ambiguous.
 
 ## Procedure
 
