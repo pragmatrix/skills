@@ -4,14 +4,13 @@ applyTo: "**/*.rs"
 
 # Rust House Standards
 
-The criteria the Reviewer audits every Rust change against. Apply them while writing — a violation comes back as a review finding. Mirrors `skills/rust-code-review` and `skills/design-for-simplicity` for the author's side; the Reviewer owns enforcement.
+The criteria the Reviewer audits every Rust change against. Apply them while writing — a violation comes back as a review finding. Mirrors `skills/rust-code-review` and `skills/design-for-simplicity` for the author's side; the Reviewer owns enforcement. It builds on [`code-standards.instructions.md`](../code-standards/code-standards.instructions.md), the standards for code in any language, and adds what is specific to Rust.
 
 ## Simplicity
 
 - **Simple means unbraided — one role, one concern.** Do not confuse it with *easy* (familiar, at hand, quick to write). Judge the artifact that will be read, changed, and debugged, not the authoring convenience.
 - **Do not complect.** Keep independent decisions independent: state from value/time, types from implementation (inheritance), function from state (methods), what-is-done from how-it-iterates (loops), policy from execution structure (scattered conditionals), timing/location from the caller (direct calls).
 - **Prefer plain data and functions**: values over mutable state where possible, functions over methods when there is no state or identity, small abstractions that say *what* rather than *how*, declarative rules or policy tables over scattered imperative branches, a queue or value boundary when timing and location should vary independently.
-- **Derive each result once.** No lookup or scan repeated per element of a loop when one pass or one table serves them all, and no second copy of a calculation another function already owns; reuse its result or call it. One source per fact keeps a change in one place and stops quadratic work from creeping in.
 - **Parse once with exhaustive `match` (parse, don't validate).** Classify an incoming enum or batch once at the module boundary into typed domain fields. Replace repeated `matches!`, `==`, or `let ... else` passes over the same raw sequence with one exhaustive `match` so the compiler catches new variants and eliminates parallel side-maps.
 - **Push ifs up: split mode parameters into named functions.** When a `bool` or `Option` parameter changes what a function *means* rather than supplying optional data, split it into intention-revealing functions over a shared core helper so callers pass guaranteed inputs.
 - **Pass and store only the facts used.** Narrow struct fields and parameters to what the owner actually reads, keep graph and storage queries on the type that owns the data, and ensure every field of a struct passed to a method is honored by it.
@@ -21,39 +20,25 @@ The criteria the Reviewer audits every Rust change against. Apply them while wri
 - **A collection's type states what its contents are.** Use the type whose rules match the data whenever one exists: a set when entries are unique, a map when entries are found by a key, and an ordered variant (`BTreeSet`, `IndexSet`, `IndexMap`) when order carries meaning. The type is chosen to tell the reader the rule, not only for speed. A `Vec` that call sites keep unique with `contains`, or search by a key with `find`, hides that rule and leaves every call site to keep it. Such a `Vec` is a finding even when the list is short. This governs persistent state and data contracts; inside a single call or hot loop, prefer storing associated data inline on a contiguous record over building temporary side-`HashMap`s or `HashSet`s.
 - **A mutation reports what it did.** When the caller needs facts about what a mutation changed or removed, the mutation returns them from the same walk that performs it. Querying the state beforehand and attaching the answer to the result afterwards splits one fact across two walks that nothing keeps in step.
 - **A decision function decides, it does not select.** It takes the facts behind its decision and returns the choice. Passing it the candidate values to pick from, or a context it reads one fact from, moves the caller's work into it.
-- **Counting files, modules, layers, or services is not simplicity** — only independence behind abstractions is. Equally, tests and type checks are guardrails, not simplicity.
-- **A change is simpler only if a future action gets easier**: the change localizes to one dimension, a bug is investigated without recreating hidden state, a policy changes without touching plumbing, or a boundary lets a component be replaced. Otherwise it is merely rearranged.
-- Say honestly when a simpler design is less familiar, and when the complexity is inherent rather than incidental.
+- **A change is simpler only if a future action gets easier**: the change localizes to one dimension, a bug is investigated without recreating hidden state, a policy changes without touching plumbing, or a boundary lets a component be replaced. Otherwise it is merely rearranged. Counting files, modules, layers, or services is not simplicity, and tests and type checks are guardrails, not simplicity. Say honestly when a simpler design is less familiar, and when the complexity is inherent rather than incidental.
 
 ## Performance
 
-- **Readability and performance align on the fast path.** Structure data and control flow so the clearest version is also the leanest; never buy surface brevity with per-tick allocations or redundant traversals.
 - **Steady-state zero allocation.** On per-frame or inner-loop paths, stream results through iterators or callbacks (`impl FnMut`), or reuse scratch buffers instead of allocating fresh `Vec`/`HashMap`/`HashSet`s. Check cheap guards (`is_empty()`, dirty/version flags) before allocating or traversing.
 - **Order-independent predicates over sort-and-mutate.** When a removal or filtering rule can be expressed as a direct predicate (such as checking ancestor state), evaluate it in one pass instead of collecting, sorting, and re-walking.
 - **Recompute and diff once.** Gate derived traversals on whether their inputs actually changed since the previous step, and emit only actual changes across boundaries so the caller never re-diffs them.
 
 ## Tests
 
-- Add a test only when the brief asks for tests, or when a test is the only reasonable way to pin down semantics that are counter-intuitive or exceptional.
-- Do not add tests that re-check ordinary behavior, mirror neighbouring test files, or restate the implementation in assertions — those are reported as findings to delete.
-- A test that stays must assert the behavior (not a snapshot), be able to fail, and sit where the repository keeps tests of that kind.
-- A concurrency or ordering finding comes with a test that goes red on it, before any fix.
+- Beyond the Tests rules of `code-standards`, a test is added when the brief asks for tests, and a test that mirrors a neighbouring test file is reported for deletion.
 
 ## Comments
 
 - **Explicit user request:** Add rationale comments for non-obvious behavior, invariants, coordinate conversions, and architectural constraints; no per-task request is needed. When changing commented code, preserve or update its relevant rationale.
-- Every comment states a why — the reason, the constraint, the non-obvious behavior. The why is the point.
-- A newly added item (module, type, trait, function, constant) gets a comment that places it in the bigger picture — the role it plays for its callers or the surrounding design — and says why it exists.
+- A newly added item (module, type, trait, function, constant) gets a doc that opens with one concrete sentence saying what it is for.
 - An `Option` whose `None` is not obvious from its name and type gets a short comment that says when it is `None`.
-- The general rule for comments in `agent-behavior.instructions.md` applies. In addition, a term that is only familiar from the current work ("drawn", "re-base", "spare placement") is spelled out in plain words, and a lone abstract word ("invariant", "safety", "cleanup") gets the words that say which one ("lock-ordering invariant", "cancel safety").
-- Comments are **terse**, which means few words in full sentences, never compressed fragments. A code comment is one or two plain sentences that name the cause and its effect, and a doc comment paragraph stays within three lines at the repository's rustfmt `max_width` (100 columns by default). A rationale that a test pins names that test.
+- A code comment is one or two plain sentences that name the cause and its effect, and a doc comment paragraph stays within three lines at the repository's rustfmt `max_width` (100 columns by default). A rationale that a test pins names that test.
 - A doc comment longer than two sentences opens with a one-sentence overview in a paragraph of its own, separated by an empty `///` line, so rustdoc's summary and a skimming reader get the item's role first.
-- Only an involved algorithm gets as many sentences as it takes, as long as each one carries a reason.
-- Do not restate the code: no echoing signatures or identifiers, no narrating the next statement, no history ("previously X", "was Y").
-- A comment that is both needless and uninformative is removed, not rewritten.
-- When an ADR or the glossary holds the reasoning, the comment links it, such as "(ADR 0029)", and stays a line or two instead of restating it.
-- A comment that contrasts the code with a design the reader cannot see ("owned outright rather than mutex-guarded", "a compile error instead of a runtime check") explains the change, not the code — rewrite it as the reason the code is as it is. The why of the decision belongs at the code, not the contrast.
-- History that carries a reason stays: a dated measurement behind a constant, a rejected alternative that stops a future reader from "fixing" a subtlety, a `TODO`, or an open `Architecture:` question. Only a comment whose whole content is that the code changed ("previously X", "now does Z", "replaces the old ...") is a finding — that record lives in git and in the ADR's own context section, whose rejected alternatives stay there too.
 
 ## Structure
 

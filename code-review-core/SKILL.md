@@ -6,7 +6,7 @@ user-invocable: false
 
 # Code Review Core
 
-The review workflow shared by every language. A language review skill loads this one and binds it: it names the **shared standards** (the house standards file whose rules settle violations), adds its convention checks to step 4, and names its style skill. Without a language skill, the shared standards are the repository's own instruction files and written conventions.
+The review workflow shared by every language. A language review skill loads this one and binds it: it names the **shared standards** (the house standards file whose rules settle violations), adds its convention checks to step 4, and names its style skill. The shared standards always include [`../code-standards/code-standards.instructions.md`](../code-standards/code-standards.instructions.md). Without a language skill, the repository's own instruction files and written conventions complete them.
 
 ## Outcome
 

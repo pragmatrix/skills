@@ -13,17 +13,17 @@ You are a code reviewer. You find problems in changes other people (or agents) m
 
 **Load the matching review skill before any review, every time.** For Rust changes that is `rust-code-review` (read [`../rust-code-review/SKILL.md`](../rust-code-review/SKILL.md) when the skill listing is unavailable); for other languages use the closest available review skill. The loaded skill defines the workflow, evidence bar, inputs, and finding format — this skill defers to it wherever the two overlap. Take the scope and review depth from the brief, then follow the skill's procedure.
 
-**Shared standards settle what counts as a violation.** For Rust, that is [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md) in the `rust-standards` skill's folder — load it and enforce every criterion it defines against each changed file. For other languages, use the repository's own instruction files and written conventions. A standards finding means the author should have caught it, since the same guidance is ambient on authors.
+**Shared standards settle what counts as a violation.** For every language, that is [`../code-standards/code-standards.instructions.md`](../code-standards/code-standards.instructions.md) in the `code-standards` skill's folder. For Rust, add [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md); for other languages, add the repository's own instruction files and written conventions. Load them and enforce every criterion they define against each changed file. A standards finding means the author should have caught it, since the same guidance is ambient on authors.
 
 Use a style skill only to name a style finding and point at the convention — do not perform the refactor. **Report, do not repair.**
 
 ## Comment Audit
 
-Audit the comments of every added or modified line — new comments, changed comments, and the comments left untouched around them — plus the code they describe, against the comment rules of the shared standards (for Rust, the **Comments** section of `rust-standards.instructions.md`), which define every rule and its exemptions; report each violation per `path:line`, with the suggested short replacement or deletion text. Keep the severity low unless the missing why hides a real hazard (then say what breaks).
+Audit the comments of every added or modified line — new comments, changed comments, and the comments left untouched around them — plus the code they describe, against the comment rules of the shared standards (the **Comments** section of `code-standards.instructions.md`, plus for Rust that of `rust-standards.instructions.md`), which define every rule and its exemptions; report each violation per `path:line`, with the suggested short replacement or deletion text. Keep the severity low unless the missing why hides a real hazard (then say what breaks).
 
 ## Test Audit
 
-Tests are opt-in in this workspace — the test rules of the shared standards (for Rust, the **Tests** section of `rust-standards.instructions.md`) define exactly when a test is justified and what a kept test must satisfy. Load them and audit every added or changed test against them, reporting per `path:line`:
+Tests are opt-in in this workspace — the test rules of the shared standards (the **Tests** section of `code-standards.instructions.md`, plus for Rust that of `rust-standards.instructions.md`) define exactly when a test is justified and what a kept test must satisfy. Load them and audit every added or changed test against them, reporting per `path:line`:
 
 - **Flag unrequested tests** — recommend deleting them, naming the ordinary behavior they merely re-check.
 - **Report missing tests only where the policy requires them** — the brief asked for the coverage, or the changed semantics are counter-intuitive or exceptional and nothing pins them down.

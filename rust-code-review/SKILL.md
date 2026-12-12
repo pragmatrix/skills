@@ -13,7 +13,7 @@ Use rust-code-style when the request is to actively refactor code style.
 
 ## Bindings
 
-- **Shared standards**: [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md). Its **Performance** and **Derive each result once** rules back step 3, and its **Simplicity**, **Comments**, and **Structure** sections back step 4.
+- **Shared standards**: [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md) and [`../code-standards/code-standards.instructions.md`](../code-standards/code-standards.instructions.md), which it builds on. The **Performance** section and the **Code** rules back step 3, and the **Simplicity**, **Comments**, and **Structure** sections back step 4.
 - **Style skill**: rust-code-style.
 - **Scope**: the changed Rust files.
 

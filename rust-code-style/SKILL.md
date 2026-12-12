@@ -38,7 +38,7 @@ If scope is missing, ask for it.
 
 ## Repository Style Baseline
 
-Load [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md) as the single source of truth for simplicity, performance, comments, structure (including stepdown order, visibility, and import nesting), and correctness. Apply these refactoring-specific rules alongside it:
+Load [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md), with the [`../code-standards/code-standards.instructions.md`](../code-standards/code-standards.instructions.md) it builds on, as the single source of truth for simplicity, performance, comments, structure (including stepdown order, visibility, and import nesting), and correctness. Apply these refactoring-specific rules alongside it:
 
 - Prefer small, self-contained changes.
 - Decompose mixed-abstraction orchestrators into flat, cohesive phase calls while keeping state transitions local and visible.
