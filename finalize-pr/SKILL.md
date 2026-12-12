@@ -63,6 +63,7 @@ Invoking this skill is the go-ahead to commit the work already in the tree (step
    - Re-run the full test suite after the rebase so the reviewed and later PR'd state is verified (not just the pre-rebase commits).
 
 4. **Start the review in the background.**
+   - Review only the commits no earlier review has covered. A saved log under `git rev-parse --git-path reviews` covers the commits of the range its `Reviewed: <base sha>..<head sha>` line names. A log whose `Reviewed:` line says `partial`, or that has none, covers no commit. The rebase in step 3 gives commits new hashes, so match the branch's commits to reviewed ones by patch id, which a rebase keeps unless it resolved a conflict: compare `git log -p <base sha>..<head sha> | git patch-id --stable` for each log's range against the same for `<base>..HEAD`. A commit is also covered when it holds only fixes for that review's findings, as the session that made it or its message shows. When every commit is covered, skip the review, say so in one line, and continue with step 6. When covered commits come first, start the range after the newest of them. When covered and uncovered commits interleave, or coverage is unclear, ask the user what to review.
    - Dispatch a background subagent that loads and follows the **review** skill, applied to the diff `git diff <base>...HEAD`. The review skill selects the matching per-language review skill (e.g. **rust-code-review** for Rust; detect via `git diff --name-only <base>...HEAD` for `.rs` files, treating `Cargo.toml`, `Cargo.lock`, and Rust build scripts as signals) and the shared standards for the languages involved.
    - Put the diff range, the base commit, the list of changed files, and the chosen depth in its brief, so it spends its time on the diff instead of on finding it. The brief also tells it which test commands other steps of this run are executing, so it leaves them alone.
    - Name the range by commit hashes (`<base sha>...<head sha>`), never by `HEAD`, and tell the subagent to read files at the head commit (`git show <head sha>:<path>`). The run keeps committing and editing the working tree while the review runs, so `HEAD` and the files on disk move away from the reviewed state.
@@ -134,7 +135,7 @@ Mark the skill complete when all of the current request's steps are true:
 - Outstanding work was committed with the commit skill
 - If submodules were affected: each affected submodule's PR was finalized (recursively) before the parent's PR
 - The branch was rebased onto the target branch and dropped any upstream-absorbed commits
-- The branch was reviewed with the **review** skill (which applies the matching per-language review skill, e.g. rust-code-review for Rust)
+- The branch was reviewed with the **review** skill (which applies the matching per-language review skill, e.g. rust-code-review for Rust), except for commits an earlier review covered (step 4)
 - Findings were settled through `grill-fast`, and the user chose a path (fix, proceed, or hold) in its ledger
 - Any review fixes were committed with the commit skill and pushed to the PR branch
 - Repository-specific `VERSIONING.md` guidance was followed when present; otherwise the default Semantic Versioning rule was applied
