@@ -8,13 +8,13 @@ The following skills come from
 [mattpocock/skills](https://github.com/mattpocock/skills), release `v1.3.2`. Some are
 modified from the originals, and the others are unchanged copies:
 
-- `grilling` — from `skills/productivity/grilling`
-- `grill-me` — from `skills/productivity/grill-me`
-- `grill-with-docs` — from `skills/engineering/grill-with-docs`
 - `domain-modeling` — from `skills/engineering/domain-modeling`, including `ADR-FORMAT.md` and `GLOSSARY-FORMAT.md`
 - `diagnosing-bugs` — from `skills/engineering/diagnosing-bugs`, including `scripts/hitl-loop.template.sh`
 - `retro` — from `skills/engineering/retro`
 - `writing-for-agents` — from `skills/productivity/writing-for-agents`, including `SKILL-MECHANICS.md`
+
+`grill-fast` is original text inspired by the grilling family of skills (`grilling`,
+`grill-me`, and `grill-with-docs`, from `skills/productivity` and `skills/engineering`).
 
 The originals are Copyright (c) Matt Pocock, licensed under the MIT license
 (https://github.com/mattpocock/skills/blob/main/LICENSE).

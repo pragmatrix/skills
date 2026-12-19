@@ -4,15 +4,11 @@ Agent skills for Claude Code, GitHub Copilot, and other coding agents that read 
 
 ## Skills
 
-**Invoked by** says who starts a skill: _you_ (as a slash command, e.g. `/grill-me`), the _agent_ (when the task matches the skill's description), or _both_. **Agents** says where a skill works: _any_ agent that reads skill folders, or _Claude Code_ only.
+**Invoked by** says who starts a skill: _you_ (as a slash command, e.g. `/grill-fast`), the _agent_ (when the task matches the skill's description), or _both_. **Agents** says where a skill works: _any_ agent that reads skill folders, or _Claude Code_ only.
 
 | Skill | Invoked by | Agents | Description |
 |---|---|---|---|
-| [`grill-me`](./grill-me/) | you | any | Entry point for a grilling session about a plan or design. |
 | [`grill-fast`](./grill-fast/) | you | any | Settle a plan's decisions fast: one-way doors asked in batched question rounds, two-way doors auto-resolved, all recorded in a decision ledger. |
-| [`grill-tree`](./grill-tree/) | you | any | Like `grill-fast`, but a bundled tool keeps the decision tree and ledger in a state file and renders each round, so the same state yields the same questions. |
-| [`grill-with-docs`](./grill-with-docs/) | you | any | Grilling session that also builds domain docs (`GLOSSARY.md`, ADRs) as you go. |
-| [`grilling`](./grilling/) | both | any | The reusable interview primitive: relentless, frontier-based questioning until every decision is settled. |
 | [`domain-modeling`](./domain-modeling/) | both | any | Actively build and sharpen a project's domain model; update glossary and ADRs inline. |
 | [`design-for-simplicity`](./design-for-simplicity/) | both | any | Apply Rich Hickey's "Simple Made Easy" to architecture, API design, and reviews. |
 | [`writing-for-agents`](./writing-for-agents/) | both | any | How to write skills, `AGENTS.md`, `CLAUDE.md`, and other documents agents consume. |
@@ -46,8 +42,6 @@ Agent skills for Claude Code, GitHub Copilot, and other coding agents that read 
 
 Some skills use others by name and expect them to be installed next to them:
 
-- `grill-me` → `grilling`
-- `grill-with-docs` → `grilling`, `domain-modeling`
 - `retro` → `writing-for-agents`
 - `condense-instructions` → `writing-for-agents`
 - `pr` → `commit`, `writing-for-humans`
@@ -64,7 +58,7 @@ Some skills use others by name and expect them to be installed next to them:
 Some skills also need command-line tools:
 
 - `gh` (GitHub) or `glab` (GitLab): `pr`, `finalize-pr`, `update-pr`, `pr-threads`
-- `python3`: `grill-tree`, `youtube-summary`, and (3.11 or newer) `architecture`, `architecture-review`, `pdf2md`
+- `python3`: `youtube-summary`, and (3.11 or newer) `architecture`, `architecture-review`, `pdf2md`
 - Poppler (`pdftotext`, `pdfinfo`, `pdftoppm`), optionally Tesseract for scans: `pdf2md`
 - `cargo-modules`: `architecture`, `architecture-review`
 
@@ -86,7 +80,7 @@ or link only the skills you want, together with the skills they depend on (see [
 
 ```sh
 mkdir -p ~/.claude/skills
-for skill in grill-me grilling; do
+for skill in retro writing-for-agents; do
     ln -s ~/src/agent-skills/$skill ~/.claude/skills/$skill
 done
 ```
@@ -97,7 +91,7 @@ Reviews audit against [`code-standards/code-standards.instructions.md`](./code-s
 
 ## Credits
 
-See [NOTICE.md](./NOTICE.md). The grilling-family, domain-modeling, diagnosing-bugs, retro, and writing-for-agents skills come from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). `youtube-summary` ports the transcript download of [lstrzepek/obsidian-yt-transcript](https://github.com/lstrzepek/obsidian-yt-transcript) (MIT). Everything else is original work.
+See [NOTICE.md](./NOTICE.md). The domain-modeling, diagnosing-bugs, retro, and writing-for-agents skills come from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). `youtube-summary` ports the transcript download of [lstrzepek/obsidian-yt-transcript](https://github.com/lstrzepek/obsidian-yt-transcript) (MIT). Everything else is original work.
 
 ## License
 
