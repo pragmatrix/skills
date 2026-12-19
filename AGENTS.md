@@ -25,3 +25,7 @@ scope, not for the person or project that prompted it.
 - Examples use invented values that look realistic, such as "Jane Doe", "acme-api", or "example.com".
 - Before a commit, every added or changed line is checked for such information. A finding is rewritten in general
   terms or replaced by an invented value.
+
+## Commit to master
+
+This repository has no working branches, so commits go straight to `master`. A skill gate that stops on a mainline branch, such as the branch check of the `commit` skill, lets these commits through.
