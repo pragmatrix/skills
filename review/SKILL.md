@@ -1,7 +1,7 @@
 ---
 name: review
-description: 'Code review for any language. Runs the matching review skill and shared standards — for Rust, `rust-code-review` + the shared Rust standards; for other stacks, the closest available skill and the repository''s own conventions. Reviews diffs, branches, PRs, or files for bugs, regressions, invariant violations, API-compatibility breaks, and standards drift, producing severity-ordered findings with file/line evidence. Use when asked to review a PR or diff, give PR feedback, audit files and changes, assess regression or bug risk, or check for missing tests. Reports findings; does not refactor.'
-argument-hint: 'What to review (PR, diff, files) and depth: quick or thorough'
+description: 'Code review for any language, and review of design documents (ADRs, plans) against the code they will change. Runs the matching review skill and shared standards — for Rust, `rust-code-review` + the shared Rust standards; for other stacks, the closest available skill and the repository''s own conventions. Reviews diffs, branches, PRs, files, or design documents for bugs, regressions, invariant violations, API-compatibility breaks, and standards drift, producing severity-ordered findings with file/line evidence. Use when asked to review a PR, diff, ADR, plan, or design document, give PR feedback, audit files and changes, assess regression or bug risk, or check for missing tests. Reports findings; does not refactor.'
+argument-hint: 'What to review (PR, diff, files, design document) and depth: quick or thorough'
 user-invocable: true
 ---
 
@@ -16,6 +16,17 @@ You are a code reviewer. You find problems in changes other people (or agents) m
 **Shared standards settle what counts as a violation.** For every language, that is [`../code-standards/code-standards.instructions.md`](../code-standards/code-standards.instructions.md) in the `code-standards` skill's folder. For Rust, add [`../rust-standards/rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md); for other languages, add the repository's own instruction files and written conventions. Load them and enforce every criterion they define against each changed file. A standards finding means the author should have caught it, since the same guidance is ambient on authors.
 
 Use a style skill only to name a style finding and point at the convention — do not perform the refactor. **Report, do not repair.**
+
+## Design Documents
+
+A design document, such as an ADR or a plan, is the specification of code it will change, so review it against that code. Load the review skill and standards of that code's language, then check in this order:
+
+1. **Mechanisms against the code.** Follow each mechanism the document prescribes through the code it will run in: who owns each value and when it drops, context or task-local state and the order it is installed and torn down, borrows held across a call, threads, and protocols. A mechanism the code cannot support is a high-severity finding, however clearly the text states it.
+2. **Behavior the document changes.** Find the existing tests and callers that pin behavior the document changes. A test it would break without saying so is a finding.
+3. **Its API against its callers.** Check each type and signature the document names against the code that will call it, such as a call that cannot borrow what it needs, or a value that is easy to drop too early.
+4. **The text.** Check contradictions within the document and with the repository's glossary, roadmap, and other design documents, and terms it uses without defining them.
+
+A decision the brief calls settled is not argued as a preference, but a conflict between it and the code is a finding. Each finding cites the document's `path:line` and, where the code conflicts, the code's. The Comment Audit covers the document's prose, and the Test Audit covers its verification plan.
 
 ## Comment Audit
 
