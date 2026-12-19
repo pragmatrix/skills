@@ -17,6 +17,7 @@ Agent skills for Claude Code, GitHub Copilot, and other coding agents that read 
 | [`design-for-simplicity`](./design-for-simplicity/) | both | any | Apply Rich Hickey's "Simple Made Easy" to architecture, API design, and reviews. |
 | [`writing-for-agents`](./writing-for-agents/) | both | any | How to write skills, `AGENTS.md`, `CLAUDE.md`, and other documents agents consume. |
 | [`writing-for-humans`](./writing-for-humans/) | both | any | How text for people reads: PR and MR descriptions, comments, review replies, release notes. |
+| [`condense-instructions`](./condense-instructions/) | both | any | Condense a skill, `AGENTS.md`, or house standard for frontier models: established terms replace prose, overlaps merge, no-ops go. |
 | [`retro`](./retro/) | you | any | Run a retrospective on a coding session and suggest improvements to the agent's environment. |
 | [`learn`](./learn/) | you | any | Update agent memory from what was surprising in the session; merges, generalizes, and prunes entries. |
 | [`read-only`](./read-only/) | you | any | Restrict the session to inspection and analysis, no modifications. |
@@ -48,6 +49,7 @@ Some skills use others by name and expect them to be installed next to them:
 - `grill-me` → `grilling`
 - `grill-with-docs` → `grilling`, `domain-modeling`
 - `retro` → `writing-for-agents`
+- `condense-instructions` → `writing-for-agents`
 - `pr` → `commit`, `writing-for-humans`
 - `finalize-pr` → `commit`, `pr`, `review`, `handle-reviews`, `pr-threads`, `rust-code-style`
 - `update-pr` → `pr-threads`, `writing-for-humans`
