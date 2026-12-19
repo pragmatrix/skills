@@ -49,14 +49,19 @@ If scope is missing, ask for it.
 - Otherwise identify changed files in the requested scope.
 
 2. Gather context before judging details.
+- Before reading the changed implementation, write down the probe inputs from the intent and the interfaces alone, because inputs picked after reading share the implementation's blind spots.
 - Read surrounding modules and affected call paths.
 - Identify whether changed code is on hot paths, event flows, or conversion boundaries.
 - Check existing diagnostics first when available.
 
 3. Run correctness and regression checks first.
+- Run the changed code on the probe inputs at the head and at the base commit, and compare the results. A green test suite proves only what its tests exercise, so the review names what it ran.
+- Probe where a change reaches past its diff: every consumer of a changed enum variant, status, or constant, every error code followed to the message the user sees, and the boundaries empty, one, exactly at a threshold, and past the maximum.
+- Attack each new check, hook, or gate with inputs it must reject, including rephrasings built to slip past it. Confirm that every exemption it grants names something that still exists, and that installing it leaves the hooks already in place running.
 - Validate invariants are preserved and not silently bypassed.
-- Flag silent fallback/continue logic where explicit failure is expected.
-- Verify mutable state has one source of truth; avoid mirrored caches unless justified.
+- Flag silent fallback/continue logic, truncation, or coercion where explicit failure is expected.
+- Flag unchecked assumptions about the platform, filesystem, encodings, locales, environment, or what callers pass.
+- Verify mutable state has one source of truth; avoid mirrored caches unless justified. Where one fact is stored, computed, or rendered in several places, check that every copy still agrees.
 - Flag repeated derivation: a lookup or scan repeated per loop element (often accidentally quadratic), or a second copy of a calculation another function owns.
 - Flag hot-path waste: per-tick/loop heap allocations (`Vec`/maps/sets), speculative work before cheap guards, recomputing unchanged derived state, sorting where an order-independent predicate suffices, and double-diffing across adjacent layers.
 - Confirm side-effect ordering in eventful flows is preserved.
@@ -68,7 +73,8 @@ If scope is missing, ask for it.
 - If style refactoring is requested or required to address findings, invoke the language's style skill and keep this skill focused on review output.
 - Flag designs that braid independent concerns together — state with value/time, types with implementation, policy with execution structure, timing/location with the caller — when disentangling them would localize a change, a bug, or a policy edit. Judge the artifact's changeability, not the authoring convenience, and say when the complexity is inherent instead of incidental. Check every return value, field, and parameter the change adds for whose concern it serves. One that serves a single caller's other concern, such as a model operation returning what a presentation step needs next, is complecting.
 - Flag information leakage and shallow/fractured boundaries: temporal decomposition, multi-pass non-exhaustive filtering of inputs (parse once at the boundary), mode-flag `bool`/`Option` parameters (push ifs up), dead stored fields or wide context parameters, hidden pass-ordering dependencies, and `&mut` out-parameter plumbing.
-- Load the comment rules of the shared standards and audit the comments on the changed lines, their surroundings, and every newly added item against each of them. Report each violation with `path:line` and the suggested replacement, new, or deletion text; name comments exempt from brevity instead of reporting them. A doc that explains why a new type or non-trivial function exists is a finding when its first sentence does not name the question it answers.
+- Flag API inconsistency and caller surprise: one concept that carries different names or shapes across the API, a pair missing its counterpart (an `enableX` without `disableX`), siblings that differ in nullability, argument order, or return type, and behavior a caller would not expect even when documented, such as a surprising default or a result that depends on call order.
+- Load the comment rules of the shared standards and audit the comments on the changed lines, their surroundings, and every newly added item against each of them. Report each violation with `path:line` and the suggested replacement, new, or deletion text; name comments exempt from brevity instead of reporting them. A doc that explains why a new type or non-trivial function exists is a finding when its first sentence does not name the question it answers. A false comment, such as one naming an identifier that no longer exists or describing behavior the code lacks, is a finding even when it obeys every rule. After a rename, move, or search-and-replace, re-read every sentence the change edited, in comments and docs alike, for whether it is still true.
 - Check new identifiers and comments against the `_Avoid_` terms in the repo's `GLOSSARY.md`; report each use with the canonical term that replaces it.
 
 5. Evaluate error handling and boundary conversions.
@@ -113,6 +119,7 @@ Mark review complete when all are true:
 - Scope is fully covered
 - Findings are severity-ordered and evidence-based
 - Major regression and invariant risks were checked
+- Changed behavior was run on the probe inputs at head and base, and the review names what it ran
 - Every convention check the language review skill adds was applied
 - Added and changed tests were audited against the opt-in policy: each is requested by the brief or pins down counter-intuitive semantics, and unrequested tests were flagged
 - Comments on changed lines were audited against the shared comment rules, and exempt comments were named

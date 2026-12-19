@@ -15,6 +15,9 @@ Each skill below comes from an upstream source. **Relation** says how much: a _c
 | `grill-fast` | mattpocock/skills | inspired | — | — |
 | `youtube-summary` | lstrzepek/obsidian-yt-transcript | port (`transcript.py`) | `1.5.0` | 2026-12-19 |
 | `design-for-simplicity` | Rich Hickey, "Simple Made Easy" | inspired | — | — |
+| `code-review-core` | lukehutch/skills | inspired | `ac131e9` | 2026-12-19 |
+| `review` | lukehutch/skills | inspired | `ac131e9` | 2026-12-19 |
+| `handle-reviews` | lukehutch/skills | inspired | `ac131e9` | 2026-12-19 |
 
 ## Matt Pocock — mattpocock/skills
 
@@ -40,6 +43,18 @@ summary of the ideas in Rich Hickey's talk "Simple Made Easy" (Strange Loop 2011
 credited to and linked from
 [matthiasn/talk-transcripts](https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/SimpleMadeEasy.md).
 No transcript text is reproduced. The talk content belongs to its respective owners.
+
+## Luke Hutchison — lukehutch/skills
+
+The following skills contain original text built on ideas from
+[lukehutch/skills](https://github.com/lukehutch/skills), commit `ac131e9` (the repository
+has no releases). No upstream text is reproduced:
+
+- `code-review-core`, `review`, `handle-reviews` — review checks and probes from `deep-code-review.md`, `review.md`, and `cross-review.md`
+
+The originals are Copyright (c) 2026 Luke Hutchison, licensed under the MIT license
+(https://github.com/lukehutch/skills/blob/main/LICENSE). The ideas taken from `review.md`
+originate in a post by the X user tvykruta (https://x.com/tvykruta/status/2106138620780261842).
 
 ## Łukasz Strzępek — lstrzepek/obsidian-yt-transcript
 

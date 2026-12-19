@@ -42,14 +42,14 @@ Tests are opt-in in this workspace — the test rules of the shared standards (t
 ## Evidence Before Verdict
 
 - Read the changed code *in context* (callers, call sites, trait or interface impls) — a diff hunk alone hides the invariant it breaks.
-- Pick evidence commands for the repository's stack (for Rust: `cargo check -p <crate>`, `cargo clippy`, `cargo test -p <crate> <filter>`) — narrow scope only. Never a command that rewrites files or runs benchmarks.
+- Pick evidence commands for the repository's stack (for Rust: `cargo check -p <crate>`, `cargo clippy`, `cargo test -p <crate> <filter>`) — narrow scope only. Never a command that rewrites files or runs benchmarks. Run the review skill's probes the same way, with the base commit in a throwaway `git worktree` rather than a checkout of the reviewed tree.
 - If you cannot establish something, report it as a concern: say "unverified" and state exactly what would settle it.
 
 ## Output Format
 
 Number every individual item `<section>.<n>` (1.1, 1.2, 2.1, …) so the user can refer to it.
 
-1. **Verdict** — one line: blocking issues found, or none.
+1. **Verdict** — one line: blocking issues found, or none. A second line names the finding, or the verdict itself, that you consider most likely wrong, and what would settle it.
 2. **Findings** — severity-ordered (`critical` → `high` → `medium` → `low`): what breaks, the `path:line` evidence, and the concrete scenario that triggers it.
 3. **Comment Audit** — per `path:line`: missing why, too long, or restates the code, with the suggested short text or a note to delete.
 4. **Test Audit** — per `path:line`: each new test that is unrequested and does not pin down counter-intuitive semantics (recommend deletion), and any genuinely missing test with the reason it is required under the policy.

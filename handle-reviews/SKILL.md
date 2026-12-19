@@ -26,9 +26,10 @@ Done when the user asks for the findings.
 
 ## 3. Collect
 
-Gather every unread review. A review subagent's findings are in its report and in its log, `reviews/<skill>-<short sha>.log` under the git directory of the repository it reviewed (`git rev-parse --git-path reviews`). Read a report from its log whenever the conversation no longer holds it in full. Then check each finding against the current HEAD and the decisions the user made in this session:
+Gather every unread review. A review subagent's findings are in its report and in its log, `reviews/<skill>-<short sha>.log` under the git directory of the repository it reviewed (`git rev-parse --git-path reviews`). Read a report from its log whenever the conversation no longer holds it in full. Then treat each finding as a hypothesis: read its cited lines at the current HEAD, or reproduce it, and check it against the decisions the user made in this session:
 
 - A finding that a later change already fixed is dropped.
+- A finding that the cited code does not bear out is dropped.
 - Findings that name the same problem become one.
 - A finding that contradicts a decision the user made is marked with that decision, and is not argued again unless it brings something new.
 - Each finding is a fix, when one change settles it, or a decision, when it has genuine alternatives.
@@ -51,6 +52,6 @@ Done when the user has seen every finding as stated and has confirmed the full l
 
 ## 5. Apply
 
-Apply every entry of the confirmed ledger.
+Apply every entry of the confirmed ledger: correctness fixes first, then structure, then style, so that no style fix lands on code a later fix replaces. Code that a review proposes is a proposal, rewritten like any other change to the house standards, [`code-standards`](../code-standards/code-standards.instructions.md) and the language's own. A test it proposes stays only when it fails before the fix and the standards' test rules admit it.
 
 Done when every finding is fixed, decided, or explicitly left by the user.
