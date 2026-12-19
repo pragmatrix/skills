@@ -18,6 +18,8 @@ Each skill below comes from an upstream source. **Relation** says how much: a _c
 | `code-review-core` | lukehutch/skills | inspired | `ac131e9` | 2026-12-19 |
 | `review` | lukehutch/skills | inspired | `ac131e9` | 2026-12-19 |
 | `handle-reviews` | lukehutch/skills | inspired | `ac131e9` | 2026-12-19 |
+| `rust-standards` | lukehutch/skills | inspired | `ac131e9` | 2026-12-19 |
+| `code-standards` | lukehutch/skills | inspired | `ac131e9` | 2026-12-19 |
 
 ## Matt Pocock — mattpocock/skills
 
@@ -51,6 +53,7 @@ The following skills contain original text built on ideas from
 has no releases). No upstream text is reproduced:
 
 - `code-review-core`, `review`, `handle-reviews` — review checks and probes from `deep-code-review.md`, `review.md`, and `cross-review.md`
+- `rust-standards` (including `ASYNC-AND-UNSAFE.md`), `code-standards` — rules from `WRITING_GOOD_RUST.md`
 
 The originals are Copyright (c) 2026 Luke Hutchison, licensed under the MIT license
 (https://github.com/lukehutch/skills/blob/main/LICENSE). The ideas taken from `review.md`

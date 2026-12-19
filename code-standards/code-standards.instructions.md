@@ -4,12 +4,13 @@ applyTo: "**"
 
 # Code House Standards
 
-The criteria the Reviewer audits every change against, in any language. A language standards file, such as [`rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md), adds the rules specific to its language.
+The criteria the Reviewer audits every change against, in any language. A language standards file, such as [`rust-standards.instructions.md`](../rust-standards/rust-standards.instructions.md), adds the rules specific to its language. Each function a change modifies meets these standards in full instead of imitating surrounding code that does not. Functions the change leaves alone stay as they are.
 
 ## Code
 
 - Keep a single source of truth. Parse, don't validate, at boundaries. Hoist lookups and scans out of loops, and call the function that owns a calculation instead of copying it.
-- On hot paths, use data-oriented design, push ifs up and fors down, and keep zero steady-state allocation. Never trade per-tick allocations or extra traversals for brevity.
+- On hot paths, use data-oriented design, push ifs up and fors down, and keep zero steady-state allocation. Never trade per-tick allocations or extra traversals for brevity. A hot-path change states its acceptance criterion as a complexity bound or a benchmark result, because passing tests say nothing about complexity.
+- For non-trivial work, settle the types and signatures, with stub bodies, before writing the implementations, because signatures constrain the implementations and expose ownership and error-handling problems early.
 - Hide information. Each feature is a deep module behind a few named entry points, so it can be understood, tested, changed, or removed on its own. State a caller must carry is an opaque type named in the caller's terms, such as the batch. Internals never leak through a public alias, field, or parameter.
 - Give each function, type, and field a single responsibility. A mutation returns the facts of its own change, computed in the same pass. Data that one caller needs for another concern comes from a query, not from an added return value, field, or parameter.
 - Scope state to its lifetime, so no Temporary Field. State for one call, batch, or transaction is a local, passed through the signatures of the steps that fill and consume it. The exception is a reused hot-path buffer documented as such.
