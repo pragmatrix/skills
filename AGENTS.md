@@ -17,6 +17,14 @@ scope, not for the person or project that prompted it.
 - A rule learned in one project is stated in general terms, as a mechanism that applies to the next case. The
   `writing-for-agents` skill describes how (section Pruning, "lesson").
 
+## Keep NOTICE.md current
+
+[`NOTICE.md`](NOTICE.md) records each skill that comes from or builds on a third-party source: the source's license notice, and a status table row with the skill's relation to its upstream, the release it is synced to, and the date it was last checked. Update it in the same change that makes it stale:
+
+- An edit to a skill in the table updates its **Relation**: a _copy_ that gains local changes becomes _modified_, and a _modified_ row lists the files that differ.
+- A sync with the upstream, or a comparison against it, updates **Synced to** and **Checked**.
+- A skill that is added from a source, renamed, or removed gets its row and its source section added, changed, or removed.
+
 ## Keep personal and project information out
 
 - A skill, its scripts, and its examples contain no personal or project information. That covers names of people and

@@ -1,6 +1,20 @@
 # NOTICE
 
-This repository contains agent skills. Portions are adapted from third-party MIT-licensed sources; their notices are preserved here (the skill files themselves are kept verbatim so they can be synced from upstream).
+This repository contains agent skills, some of which come from or build on third-party sources. This file keeps the license notices of those sources, and its status table shows how closely each such skill follows its upstream.
+
+## Upstream status
+
+Each skill below comes from an upstream source. **Relation** says how much: a _copy_ is identical to the upstream files, a _modified_ copy adds local changes on top of them, a _port_ translates upstream code, and _inspired_ means original text built on upstream ideas. **Synced to** is the upstream release the skill matches, and **Checked** is the date the upstream was last compared with it. Every skill not listed is original work.
+
+| Skill | Upstream | Relation | Synced to | Checked |
+|---|---|---|---|---|
+| `diagnosing-bugs` | mattpocock/skills | copy | `v1.3.2` | 2026-12-19 |
+| `retro` | mattpocock/skills | copy | `v1.3.2` | 2026-12-19 |
+| `writing-for-agents` | mattpocock/skills | modified (`SKILL.md`) | `v1.3.2` | 2026-12-19 |
+| `domain-modeling` | mattpocock/skills | modified (`SKILL.md`, `ADR-FORMAT.md`, added `ROADMAP-FORMAT.md`) | `v1.3.2` | 2026-12-19 |
+| `grill-fast` | mattpocock/skills | inspired | — | — |
+| `youtube-summary` | lstrzepek/obsidian-yt-transcript | port (`transcript.py`) | `1.5.0` | 2026-12-19 |
+| `design-for-simplicity` | Rich Hickey, "Simple Made Easy" | inspired | — | — |
 
 ## Matt Pocock — mattpocock/skills
 
