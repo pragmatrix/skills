@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording, editing, or archiving an ADR.
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md or a ROADMAP.md, or recording, editing, or archiving an ADR.
 ---
 
 # Domain Modeling
@@ -14,6 +14,7 @@ Most repos have a single context:
 ```
 /
 ├── GLOSSARY.md
+├── ROADMAP.md
 ├── docs/
 │   └── adr/
 │       ├── 0001-event-sourced-orders.md
@@ -26,6 +27,7 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 ```
 /
 ├── GLOSSARY-MAP.md
+├── ROADMAP.md
 ├── docs/
 │   └── adr/                          ← system-wide decisions
 ├── src/
@@ -37,7 +39,14 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 │       └── docs/adr/
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed. If no `ROADMAP.md` exists, create one when the first problem is recorded.
+
+## How the documents hold together
+
+- `GLOSSARY.md` holds the terms, `ROADMAP.md` holds the problems the project has to solve, and `docs/adr/` holds the decisions that solve them.
+- A problem statement and an ADR are written in the glossary's terms.
+- An ADR opens with what it solves and names the roadmap problems it should solve. The roadmap lists every ADR against those problems.
+- A problem is marked solved in the change that completes the ADR which solves it.
 
 ## During the session
 
@@ -62,6 +71,12 @@ When the user states how something works, check whether the code agrees. If you 
 When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
 `GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+
+### Record problems in ROADMAP.md
+
+When a plan, an ADR, or the session names a problem the project has to solve and no entry covers it, add it to `ROADMAP.md` right there, with its source and date. Use the format in [ROADMAP-FORMAT.md](./ROADMAP-FORMAT.md).
+
+Before comparing designs, list the roadmap problems the design has to solve, and judge every candidate against each of them. Keep only the designs that solve all of them.
 
 ### Offer ADRs sparingly
 
