@@ -10,6 +10,7 @@ Agent skills for Claude Code, GitHub Copilot, and other coding agents that read 
 |---|---|---|---|
 | [`grill-fast`](./grill-fast/) | you | any | Settle a plan's decisions fast: one-way doors asked in batched question rounds, two-way doors auto-resolved, all recorded in a decision ledger. |
 | [`domain-modeling`](./domain-modeling/) | both | any | Actively build and sharpen a project's domain model; update glossary and ADRs inline. |
+| [`massive-design`](./massive-design/) | both | any | Design in a massive UI framework repository: model, compare concepts with other engines, settle names (internal types too) with the user, decide, write the ADR, and hand off to an implementation. |
 | [`design-for-simplicity`](./design-for-simplicity/) | both | any | Apply Rich Hickey's "Simple Made Easy" to architecture, API design, and reviews. |
 | [`writing-for-agents`](./writing-for-agents/) | both | any | How to write skills, `AGENTS.md`, `CLAUDE.md`, and other documents agents consume. |
 | [`writing-for-humans`](./writing-for-humans/) | both | any | How text for people reads: PR and MR descriptions, comments, review replies, release notes. |
@@ -52,6 +53,7 @@ Some skills use others by name and expect them to be installed next to them:
 - `rust-code-style` → `rust-standards`
 - `rust-standards` → `code-standards`
 - `handle-reviews` → `grill-fast`
+- `massive-design` → `domain-modeling`, `grill-fast`, `review`
 - `architecture-review` → `architecture`
 - `project-setup` → `review`
 
