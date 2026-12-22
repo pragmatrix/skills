@@ -25,6 +25,7 @@ Format a round like so:
 ❓ **Q1** - **<question title>**: <the decision and its context>
 
 - ➡️ **a) <recommended option>**: <why it wins _here_>
+  - 🏗️ <size>: <names, files, tests, decisions it opens>
 - 🔸 **b) <option>**: <its principal tradeoff>
 - 🔸 **c)** ...
 
@@ -38,6 +39,7 @@ Format a round like so:
 - A decision with one clearly dominant option is a fact: record it, do not ask.
 - The ⚠️ line states any critical risk or dependency for the round. Omit it only when there is none.
 - Options are as many genuine alternatives as the decision has (two or more), with short, distinguishable labels, lettered so the user can answer tersely (`Q1 b`). Write them as list items: renderers strip leading spaces, so plain indented lines collapse into the question. The recommended one is always `a)`, marked ➡️; the others are marked 🔸.
+- Only an option with non-trivial consequences carries a nested 🏗️ item, its follow-up cost counted from the code: a size (S: inside one function, M: one module, L: several modules or a design-document change), then the new names, files, and tests it needs and the decisions it opens.
 - When the remaining frontier holds only clear recommendations, ask once: accept the remaining ➡️ options?
 
 ## Decision ledger
