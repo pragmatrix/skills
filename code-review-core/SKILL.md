@@ -59,6 +59,7 @@ If scope is missing, ask for it.
 - Probe where a change reaches past its diff: every consumer of a changed enum variant, status, or constant, every error code followed to the message the user sees, and the boundaries empty, one, exactly at a threshold, and past the maximum.
 - Attack each new check, hook, or gate with inputs it must reject, including rephrasings built to slip past it. Confirm that every exemption it grants names something that still exists, and that installing it leaves the hooks already in place running.
 - Validate invariants are preserved and not silently bypassed.
+- Walk the state space of every new or changed type, reading its optional, boolean, and variant fields together. List each combination the type can hold but the code never produces, such as an unmeasured item that no run is queued to measure, and each placeholder value that stands for "not known yet", such as a zero id. For each one, propose the type that has no case for it, or name the single place that guarantees it never occurs.
 - Flag silent fallback/continue logic, truncation, or coercion where explicit failure is expected.
 - Flag unchecked assumptions about the platform, filesystem, encodings, locales, environment, or what callers pass.
 - Verify mutable state has one source of truth; avoid mirrored caches unless justified. Where one fact is stored, computed, or rendered in several places, check that every copy still agrees.
@@ -119,6 +120,7 @@ Mark review complete when all are true:
 - Scope is fully covered
 - Findings are severity-ordered and evidence-based
 - Major regression and invariant risks were checked
+- The state space of every new or changed type was walked, and each listed state has a proposed type or the place that rules it out
 - Changed behavior was run on the probe inputs at head and base, and the review names what it ran
 - Every convention check the language review skill adds was applied
 - Added and changed tests were audited against the opt-in policy: each is requested by the brief or pins down counter-intuitive semantics, and unrequested tests were flagged
