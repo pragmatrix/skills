@@ -4,7 +4,7 @@ description: Settle a plan's decisions fast through batched question rounds and 
 disable-model-invocation: true
 ---
 
-Drive a plan to settled decisions, fast. Sort every decision as a **one-way door** (costly to reverse, or shapes other decisions) or a **two-way door** (cheap to reverse). One-way doors go to the user; two-way doors you decide yourself and record in the ledger, where the user can overturn them.
+Sort every decision of the plan as a **one-way door** (costly to reverse, or shapes other decisions) or a **two-way door**. One-way doors go to the user; two-way doors you decide yourself and record in the ledger, where the user can overturn them.
 
 ## 0. Map
 
@@ -12,11 +12,11 @@ Before the first round, show the decision tree in a few lines: each expected dec
 
 ## Rounds
 
-The **frontier** is every one-way door whose prerequisites are settled. Each round asks two or three _independent_ frontier decisions as numbered questions, those that unblock the most others first. A round holds a single question only when the frontier holds a single decision. Wait for the answers, recompute the frontier, repeat.
+The **frontier** is every one-way door whose prerequisites are settled. Each round asks two or three _independent_ frontier decisions, those that unblock the most others first, and a single one only when the frontier holds no more. Wait for the answers, recompute the frontier, repeat.
 
 Format a round like so:
 
-```
+````
 📒 **Settled since last round**
 - <decision>: <choice> (auto|fact): <short reason>
 
@@ -24,7 +24,16 @@ Format a round like so:
 
 ❓ **Q1** - **<question title>**: <the decision and its context>
 
+```<language>
+<the declarations as they are today>
+```
+
 - ➡️ **a) <recommended option>**: <why it wins _here_>
+
+  ```<language>
+  <the declarations under this option>
+  ```
+
   - 🏗️ <size>: <names, files, tests, decisions it opens>
 - 🔸 **b) <option>**: <its principal tradeoff>
 - 🔸 **c)** ...
@@ -32,20 +41,22 @@ Format a round like so:
 ---
 
 ❓ **Q2** - ...
-```
+````
 
-- The 📒 block lists every ledger entry settled without the user since the previous round, so each auto or fact decision is visible the round it is made. Omit the block only when there are none.
-- Gather facts before writing options: look them up yourself or via a background sub-agent; ask the user only for decisions. Only questions downstream of a running lookup wait for it.
+- The 📒 block lists every ledger entry settled without the user since the previous round. Omit it, or the ⚠️ line, only when there is nothing to list.
+- Look facts up yourself or via a background sub-agent, and ask the user only for decisions. Only questions downstream of a running lookup wait for it.
 - A decision with one clearly dominant option is a fact: record it, do not ask.
-- The ⚠️ line states any critical risk or dependency for the round. Omit it only when there is none.
-- Options are as many genuine alternatives as the decision has (two or more), with short, distinguishable labels, lettered so the user can answer tersely (`Q1 b`). Write them as list items: renderers strip leading spaces, so plain indented lines collapse into the question. The recommended one is always `a)`, marked ➡️; the others are marked 🔸.
-- Only an option with non-trivial consequences carries a nested 🏗️ item, its follow-up cost counted from the code: a size (S: inside one function, M: one module, L: several modules or a design-document change), then the new names, files, and tests it needs and the decisions it opens.
+- Offer every genuine alternative under a short label. Write options as list items, because renderers collapse plain indented lines into the question. The recommended one is always `a)`.
+- **Show declarations, not descriptions of them.** When the options differ in code, each option shows the declarations it adds or changes, in the project's language: types, fields, and signatures, or a schema, configuration, or command line. The prose holds only what the blocks cannot show, such as the tradeoff.
+  - Copy today's declarations from the code, and leave that block out when nothing exists yet.
+  - Show only what tells the options apart: elide unchanged members with a `…` comment, leave out function bodies, and mark a removed declaration with a comment. When the options differ only in usage, show the call site instead, and when they differ only in behavior, the few lines that decide it.
+- Only an option with non-trivial consequences carries a 🏗️ item, its follow-up cost counted from the code: a size (S: inside one function, M: one module, L: several modules or a design-document change), then the new names, files, and tests it needs and the decisions it opens.
 - When the remaining frontier holds only clear recommendations, ask once: accept the remaining ➡️ options?
 
 ## Decision ledger
 
-One line per settled decision: choice, a short reason, and how it was settled (user, auto, fact). The ledger and conversation are the source of truth: ask only what neither settles. When an answer contradicts an entry, flag the conflict instead of overwriting it.
+One line per settled decision: choice, a short reason, and how it was settled (user, auto, fact). Ask only what neither the ledger nor the conversation settles. When an answer contradicts an entry, flag the conflict instead of overwriting it.
 
 ## Done
 
-Done when every one-way door is settled by the user or as a fact, and every two-way door is in the ledger. Present the full ledger and act only after the user confirms it.
+Done when every one-way door is settled by the user or as a fact, and every two-way door is in the ledger. Present the full ledger, then, if any decision changes code, one block with the declarations as all decisions together leave them. Act only after the user confirms it.
