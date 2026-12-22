@@ -9,6 +9,7 @@ The criteria the Reviewer audits every change against, in any language. A langua
 ## Code
 
 - Keep a single source of truth. Parse, don't validate, at boundaries. Hoist lookups and scans out of loops, and call the function that owns a calculation instead of copying it.
+- Avoid primitive obsession: each domain value, such as a file name or an amount in cents, has its own type that admits only valid values. A closed set of values is an enum. A bare primitive stays only where every value is valid and none can be mistaken for another kind.
 - On hot paths, use data-oriented design, push ifs up and fors down, and keep zero steady-state allocation. Never trade per-tick allocations or extra traversals for brevity. A hot-path change states its acceptance criterion as a complexity bound or a benchmark result, because passing tests say nothing about complexity.
 - For non-trivial work, settle the types and signatures, with stub bodies, before writing the implementations, because signatures constrain the implementations and expose ownership and error-handling problems early.
 - Hide information. Each feature is a deep module behind a few named entry points, so it can be understood, tested, changed, or removed on its own. State a caller must carry is an opaque type named in the caller's terms, such as the batch. Internals never leak through a public alias, field, or parameter.
