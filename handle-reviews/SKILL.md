@@ -45,6 +45,7 @@ Then run the procedure of the `grill-fast` skill (`../grill-fast/SKILL.md`) on t
 - Each fix is a two-way door. Record it in the ledger as auto, or as a fact when the finding's evidence settles it. Its 📒 entry cites the finding's number and names the fix in a line, because the finding itself is already on screen.
 - Each decision is a door of its own, tagged one-way or two-way by `grill-fast`'s rule.
 - A finding marked with a user decision in step 3 enters the ledger as settled by that decision.
+- A fix that needs a new identifier puts its name to the user in the same round as the fix's entry.
 - Entries go most severe first, and leave out which review, run, or commit they came from, except where a number needs it to stay unique.
 - Each finding keeps an entry of its own, under its number from the review. When findings of two reviews share a number, each such number gets its review's short sha in front, such as `a1b2c3d 2.1`. A PR comment has no number and is cited by its `path:line` alone. Findings share an entry only when step 3 merged them as the same problem.
 
