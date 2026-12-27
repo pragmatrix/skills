@@ -32,11 +32,10 @@ The criteria the Reviewer audits every Rust change against. Apply them while wri
 
 ## Comments
 
-- Add rationale comments for non-obvious behavior, invariants, coordinate conversions, and architectural constraints. This is a standing user request, so no per-task request is needed. When changing commented code, keep its rationale current.
-- Every newly added item (module, type, trait, function, constant) gets a doc whose first sentence says concretely what it is for.
+- Add rationale comments for non-obvious behavior, invariants, coordinate conversions, and architectural constraints, on the line they explain and not in the doc. This is a standing user request, so no per-task request is needed. When changing commented code, keep its rationale current.
+- Every newly added item (module, type, trait, function, constant) that `code-standards` doesn't exempt gets a doc whose first sentence says concretely what it is for.
 - An `Option` whose `None` is not obvious from its name and type gets a short comment that says when it is `None`.
 - A code comment is one or two plain sentences that name the cause and its effect. A doc comment paragraph stays within three lines at the repository's rustfmt `max_width` (100 columns by default). A rationale that a test pins names that test.
-- A doc comment longer than two sentences opens with a one-sentence summary line in a paragraph of its own, as rustdoc expects.
 
 ## Structure
 
