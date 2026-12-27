@@ -17,6 +17,8 @@ The criteria the Reviewer audits every change against, in any language. A langua
 - Scope state to its lifetime, so no Temporary Field. State for one call, batch, or transaction is a local, passed through the signatures of the steps that fill and consume it. The exception is a reused hot-path buffer documented as such.
 - YAGNI, no speculative generality: nothing without a current consumer, at most named as a follow-up. A format may stay open to extension without building the extension.
 - Justify each new dependency (an import of another module's type, a crate, or a workspace dependency): is it needed, does an existing one already serve, and does it point the right way between layers? State the reason.
+- Give each constant a provenance in its comment, after a first sentence that says what the constant limits or sets and in which unit. The provenance is the decision behind the value, reproducible, so another author arrives at the same value or knows what to repeat. It is one of these: a derivation from other values, a limit or name of a named format, standard, or dependency, a dated measurement with its conditions, the project owner's decision with its date, or an estimate, called one, with the bounds that hold it in place.
+- Make a constant configurable when its value follows something that is likely to change within a few years, such as the memory of a computer, the usual size of a file, or an AI model. The constant then remains only as the default. A setting that weakens a protection comes only from the person who runs the program, such as their own settings file or a command-line flag, never from the files or requests the program processes.
 - Use guard clauses, so the function ends on its usual path.
 
 ## Tests
