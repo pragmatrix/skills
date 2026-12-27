@@ -44,7 +44,7 @@ Use when the request includes anything like:
    - **Never trigger interactions with other participants.** No @mentions, and no questions addressed to reviewers or anyone else — state open items plainly. The only exception is something genuinely blocked that the user cannot resolve alone, and even then phrase it as a neutral remark, without an @mention and without asking anyone to act.
    - **Write the comment with the writing-for-humans skill**: load and follow it for the reader, the language, the voice, and the AI-assistance disclosure that ends the comment.
    - Summarize the session's outcome rather than its commits. The PR's history already lists every commit.
-   - Two sections, then the disclosure block:
+   - Two sections, then the disclosure:
      ```markdown
      **What's changed**
 
@@ -54,8 +54,7 @@ Use when the request includes anything like:
 
      <unfinished / deferred / in-progress items, stated plainly; or omit this section if none>
 
-     > [!NOTE]
-     > This was created with [AI assistance](https://github.com/pragmatrix/skills).
+     <the disclosure from writing-for-humans>
      ```
    - **If this skill was already used earlier in the session**, don't draft a full duplicate — check the PR comment thread for a prior update comment and draft only the *updates* since then, so the thread stays concise.
 
