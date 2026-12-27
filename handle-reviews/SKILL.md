@@ -42,7 +42,7 @@ First show the findings as the reviews state them, most severe first. Each one c
 
 Then run the procedure of the `grill-fast` skill (`../grill-fast/SKILL.md`) on them:
 
-- Each fix is a two-way door. Record it in the ledger as auto, or as a fact when the finding's evidence settles it. Its 📒 entry cites the finding's number and names the fix in a line, because the finding itself is already on screen.
+- Each fix is a two-way door, except one that adds state to an existing type, which is a question for the user. Record a two-way fix in the ledger as auto, or as a fact when the finding's evidence settles it. Its 📒 entry cites the finding's number and names the fix in a line, because the finding itself is already on screen.
 - Each decision is a door of its own, tagged one-way or two-way by `grill-fast`'s rule.
 - A finding marked with a user decision in step 3 enters the ledger as settled by that decision.
 - A fix that needs a new identifier puts its name to the user in the same round as the fix's entry.

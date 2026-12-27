@@ -19,6 +19,7 @@ Format a round like so:
 ````
 📒 **Settled since last round**
 - <decision>: <choice> (auto|fact): <short reason>
+  <the declarations it changes, before and after>
 
 ⚠️ <critical risk or dependency>
 
@@ -44,6 +45,7 @@ Format a round like so:
 ````
 
 - The 📒 block lists every ledger entry settled without the user since the previous round. Omit it, or the ⚠️ line, only when there is nothing to list.
+- A 📒 or ledger entry that adds, removes, or retypes a declaration shows it before and after. One that adds state to an existing type is a question, never auto or fact.
 - Look facts up yourself or via a background sub-agent, and ask the user only for decisions. Only questions downstream of a running lookup wait for it.
 - A decision with one clearly dominant option is a fact: record it, do not ask.
 - Offer every genuine alternative under a short label. Write options as list items, because renderers collapse plain indented lines into the question. The recommended one is always `a)`.
@@ -55,7 +57,7 @@ Format a round like so:
 
 ## Decision ledger
 
-One line per settled decision: choice, a short reason, and how it was settled (user, auto, fact). Ask only what neither the ledger nor the conversation settles. When an answer contradicts an entry, flag the conflict instead of overwriting it.
+One line per settled decision, plus the declarations it changes: choice, a short reason, and how it was settled (user, auto, fact). Ask only what neither the ledger nor the conversation settles. When an answer contradicts an entry, flag the conflict instead of overwriting it.
 
 ## Done
 
