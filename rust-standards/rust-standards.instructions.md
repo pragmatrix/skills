@@ -67,6 +67,7 @@ The criteria the Reviewer audits every Rust change against. Apply them while wri
 
 ## Crates
 
+- Prefer a Rust crate over native functionality of the operating system or a C or C++ library when the two are comparable for the task, because a crate behaves the same on each system version and its source can be read and tested. Among crates that pass the project's own difficult cases, take the one with the highest recent download count. Downloads say nothing about those cases, so the test comes first.
 - Write calls against the version locked in `Cargo.lock`, because a crate's API may have changed since training. Before calling an API that has not yet compiled in this repository, read that version's source under `~/.cargo/registry/src/` after `cargo fetch`.
 - To choose or add a dependency, look up its newest version, features, and repository with `cargo info <crate>`. Fetch docs.rs or crates.io only for what the registry source and `cargo info` do not show, because their pages run to hundreds of thousands of characters.
 
