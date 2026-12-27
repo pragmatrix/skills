@@ -35,6 +35,7 @@ Format a round like so:
   <the declarations under this option>
   ```
 
+  - ⏱️ <cost next to today's> (measured|estimated): <reason>
   - 🏗️ <size>: <names, files, tests, decisions it opens>
 - 🔸 **b) <option>**: <its principal tradeoff>
 - 🔸 **c)** ...
@@ -53,6 +54,7 @@ Format a round like so:
   - Copy today's declarations from the code, and leave that block out when nothing exists yet.
   - Show only what tells the options apart: elide unchanged members with a `…` comment, leave out function bodies, and mark a removed declaration with a comment. When the options differ only in usage, show the call site instead, and when they differ only in behavior, the few lines that decide it.
 - Only an option with non-trivial consequences carries a 🏗️ item, its follow-up cost counted from the code: a size (S: inside one function, M: one module, L: several modules or a design-document change), then the new names, files, and tests it needs and the decisions it opens.
+- **Compare performance when it matters**: when the decision can change runtime cost, and it touches a hot path or the project is performance-oriented as a whole, such as a renderer or a UI framework. Every option then carries a ⏱️ item with its cost next to today's: time, allocations, or memory, and how it grows with the input. Mark each cost as measured or estimated. An educated guess with its reason is enough while no plausible error in it changes the recommendation. Otherwise measure a throwaway prototype outside the working tree before asking.
 - When the remaining frontier holds only clear recommendations, ask once: accept the remaining ➡️ options?
 
 ## Decision ledger
